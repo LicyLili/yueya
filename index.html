@@ -2,9 +2,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfaf6"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-jxsPsRkBSkDkCVXm5qeO9727H5MrdFHxRoAypCVZ5AM=' 'sha256-f3XkpucLcljt7p/8YwsinsGGYwEVm8fHR2EAx8CWcTo=' 'sha256-fayczVc8B/sGP3XPCgRd1TngC7hnWvhr44oGgXlFrL0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-jxsPsRkBSkDkCVXm5qeO9727H5MrdFHxRoAypCVZ5AM=' 'sha256-Uh9dmZO/KYdgPo0PcB8OW1Pg5ZMtqA2l/+sOEFghZ8I=' 'sha256-fayczVc8B/sGP3XPCgRd1TngC7hnWvhr44oGgXlFrL0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; font-src data:">
 <title>月牙</title>
-<meta name="yueya-release" content="5cc7c0087fbd8d9f">
+<meta name="yueya-release" content="b77da50d4cd8522a">
 <meta name="apple-mobile-web-app-title" content="月牙">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
@@ -288,6 +288,172 @@ dialog #toast{bottom:calc(20px + var(--base))}
 @media(max-width:370px){.quote .phrase{font-size:21px}}
 @media(max-width:569px){.quote p{font-weight:550} .taskmain p{line-height:1.75}}
 @media(min-width:570px){.quote p{font-weight:500}}
+
+/* A food notebook on the same paper. Display a meal, not a calorie budget. */
+:root{--leaf:#385d49;--leafSoft:#e8eee4;--fitMuted:#686359}
+.fitRail{flex:none;padding:6px calc(var(--railPad) - 7px);border-top:1px solid var(--line)}
+.fitRailLink{width:100%;padding:0 9px;justify-content:flex-start;min-height:38px;font-size:14px;color:#425d48;gap:9px;border-radius:8px}
+.fitRailLink .icon:last-child{margin-left:auto}.fitRailLink.selected,.fitRailLink:hover{background:#49654010}
+.fitPage{margin-top:19px;width:100%;container:food / inline-size}
+.fitPage,.fitDialog{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.desktop .fitPage{margin:28px auto 0;width:calc(100% - var(--pagePad)*1.55);max-width:1010px;padding-bottom:78px}
+.fitHeader,.fitLine,.fitSub,.fitFoot,.fitControl,.fitActions,.fitFormFoot,.fitHeroActions,.fitEase,.fitRecipeHeader{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.fitHeader h1{font:600 clamp(24px,6.5vw,32px)/1.35 var(--serif);letter-spacing:.02em;margin:0}
+.fitTabs{display:flex;flex:none;gap:15px}
+.fitTabs button{font-size:15px;line-height:42px;color:var(--fitMuted);min-width:34px;position:relative}
+.fitTabs button[aria-pressed=true]{color:var(--leaf);font-weight:600}
+.fitTabs button[aria-pressed=true]:after{content:'';position:absolute;bottom:1px;left:5%;width:90%;border-radius:4px;height:3px;background:var(--leaf)}
+.fitCalendar{margin:15px 0 20px}
+.fitLine{margin-bottom:3px}
+.fitLink,.fitJump,.fitDate,.fitTextBtn{color:var(--leaf);font-size:14px;min-height:42px;border-radius:7px;line-height:1.5}
+.fitDate{min-height:36px;font-weight:500;color:var(--ink);text-align:left}
+.fitJump{min-width:36px}.fitLine .ib{min-width:33px;width:33px}
+.fitMonth{min-width:0}.fitCalendar .row{flex:none}
+.fitDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:center}
+.fitDays button{position:relative;height:62px;flex-direction:column;gap:1px;min-width:0;color:var(--fitMuted);border-radius:13px}
+.fitDays button span{font-size:12px}.fitDays button b{color:var(--ink);font:500 20px/1.3 Georgia,var(--serif)}
+.fitDays button.isToday b{color:var(--leaf);font-weight:700}
+.fitDays button[aria-pressed=true]{color:white;background:var(--leaf)}
+.fitDays button[aria-pressed=true] b{color:white}
+.fitDays .hasFit:after{content:'';position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#c19439}
+.fitDays .hasFit[aria-pressed=true]:after{background:#ffe7a6}
+.fitColumns{display:grid;gap:23px;grid-template-columns:minmax(0,1fr);align-items:start}
+.fitColumns>*{min-width:0}
+.fitHero{background:#edf0e6;border-radius:18px;position:relative;overflow:hidden}
+.fitHeroTop{width:100%;justify-content:space-between;align-items:center;min-height:150px;padding:15px 8px 7px 19px;text-align:left;gap:0;position:relative}
+.fitHero .fitDish{width:41%;flex:none;max-width:195px;height:auto}
+.fitHeroText{min-width:0;flex:1}
+.fitHero h2{color:#263e31;font:600 22px/1.4 var(--serif);margin:7px 0 4px;text-wrap:balance}
+.fitHeroText p{font-size:12px;color:#4c6152;line-height:1.6}
+.fitEyebrow,.fitHeroText>span{display:flex;align-items:center;gap:4px;color:#3e624d;font-size:13px}
+.fitHeroText>span{margin-top:10px;font-weight:500}
+.fitHeroActions{margin:4px 16px 0;padding:9px 0 12px;border-top:1px solid #5a754121}
+.fitAlt,.fitSmall{min-height:40px;border-radius:24px;line-height:1.4;font-size:14px;color:var(--leaf);font-weight:500}
+.fitAlt{padding:0 4px}
+.fitSmall{background:var(--leafSoft);padding:9px 18px}
+.fitSmall.green,.fitWindow .primary{background:var(--leaf);color:white}
+.fitFoodList{margin:7px 0 2px}
+.fitRow{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}
+.fitMealTitle{flex:1;min-height:69px;justify-content:flex-start;gap:12px;text-align:left;padding:9px 0}
+.fitMealTitle>.icon{color:#918979}
+.fitWhen{font-size:13px;color:var(--fitMuted);min-width:28px;flex:none}
+.fitFoodName{min-width:0;flex:1;display:block}
+.fitFoodName b,.fitTraining b,.fitWeekList b{font-size:16px;line-height:1.55;font-weight:500;display:block}
+.fitFoodName small,.fitTraining small,.fitIngredients small,.fitWeekList small,.fitBasket small{display:block;color:var(--fitMuted);font-size:12px;line-height:1.6;margin-top:2px}
+.fitMark{border-radius:7px;font-size:14px;color:var(--leaf);min-width:42px;min-height:41px}
+.fitMark.isLogged{color:var(--gold)}
+.fitNote,.fitLogged,.fitMemo,.fitHint,.fitBlank p{font-size:14px;line-height:1.8;color:var(--fitMuted);margin:10px 0 12px}
+.fitLogged,.fitMemo{color:var(--ink);font-size:15px}
+.fitMemo{white-space:pre-wrap}
+.fitHint{padding:11px 14px 12px;border-radius:0 11px 11px 0;border-left:3px solid #698774;background:#eaf0e7;color:#344e3b}
+.fitActions{justify-content:flex-start;gap:24px}
+.fitSub{margin:18px 0 6px;min-height:40px}
+.fitSub:first-child{margin-top:0}
+.fitSub h3,.fitBlank h3{font:600 21px/1.5 var(--serif)}
+.fitControl{justify-content:flex-start;gap:12px;margin:14px 0 4px}
+.fitTraining{justify-content:flex-start;width:100%;text-align:left;padding:7px 0 2px;gap:12px}
+.fitTraining span:nth-child(2){flex:1}
+.fitMoveIcon{color:var(--leaf);background:#e7eee4;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.fitEase{flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding:5px 0 10px}
+.fitEase .fitLink{font-size:13px}
+.fitPage .item{font-size:15px;line-height:1.55;min-height:63px}
+.fitPage .item small{font-size:12px;line-height:1.65}
+.fitFoot{border-top:1px solid var(--line);margin:25px 0 0;padding-top:8px}
+.fitBlank{margin:35px auto;text-align:center;padding:18px}
+.fitWindow .fitSub{margin:13px 0 0}
+.fitWindow .fitSub:first-child{margin-top:0}
+.fitWindow .fitSub h3{font-size:19px}
+.fitWindow .item{font-size:15px}.fitWindow .item small{font-size:13px;margin-top:3px}
+.fitWindow .fitNote:first-child{margin-top:0}
+.fitWindow .fitLogged{font-size:14px}
+.fitPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fitPair .field{margin:0;min-width:0}.fitPair input,.fitPair select{min-width:0}
+.fitEditor .field{color:#4f4b43}
+.fitEditor .field [aria-invalid=true]{border-color:#a54731}
+.fitFormFoot{margin-top:7px}
+.fitWindow .fitError{color:#903d2b;background:#f8e9de;border-radius:9px;font-size:14px;padding:10px 14px;margin-top:10px}
+.fitGuard{background:var(--wash);padding:12px;border-radius:12px;margin-bottom:13px}
+.fitGuard .two{margin-top:7px}
+.fitGuard .soft{background:#fff}
+.fitFav,.fitChips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.fitFav{margin:13px 0 22px}.fitFav label{cursor:pointer;position:relative}
+.fitFav input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.fitFav span,.fitChips button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;color:var(--fitMuted);font-size:14px;line-height:1.3;background:#efebe2;border-radius:18px;padding:7px 14px}
+.fitFav input:checked+span,.fitChips button[aria-pressed=true]{color:white;background:var(--leaf)}
+.fitFav input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.fitFilters{margin:12px 0}
+.fitRecipeKicker{font-size:13px;color:var(--fitMuted);margin-bottom:3px}
+.fitRecipeHeader p{font-size:14px;color:var(--leaf);font-weight:500;line-height:1.8}
+.fitRecipeHeader .fitDish{width:110px;height:auto;margin:-8px -6px}
+.fitIngredients>div,.fitBasket label{display:flex;align-items:center;gap:10px;padding:8px 1px;border-bottom:1px solid var(--line);font-size:15px}
+.fitIngredients span,.fitBasket span{flex:1}.fitIngredients b,.fitBasket b{font-size:14px;font-weight:500}
+.fitBasket input{width:21px;height:21px;flex:none;accent-color:var(--leaf);margin:0 4px 0 0}
+.fitBasket label{cursor:pointer;min-height:51px}.fitBasket input:checked~*{color:var(--fitMuted);text-decoration:line-through}
+.fitMethod{padding-inline-start:24px;margin:9px 0 15px}
+.fitMethod li{padding-left:4px;margin:7px 0 13px;font-size:15px;line-height:1.8}
+.fitMethod li::marker{font-family:Georgia,serif;color:var(--gold);font-size:17px}
+.fitMethod .fitNote{margin:2px 0 9px}
+.fitMethod b{font-weight:600}
+.fitCanteen{display:grid;width:166px;height:166px;grid-template-columns:1fr 1fr;gap:3px;border:6px solid #eee8dc;border-radius:50%;overflow:hidden;margin:10px auto 21px}
+.fitCanteen i{font-size:13px;display:grid;place-items:center;background:#f3e1bc;font-style:normal}
+.fitCanteen i:first-child{grid-row:1/3;background:#d8e7cf}.fitCanteen i:last-child{background:#f3d6c6}
+.fitWeekList button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:15px;width:100%;padding:12px 8px;border-bottom:1px solid var(--line)}
+.fitWeekList button.selected{background:#e9eee3;color:var(--leaf);border-radius:10px;border-color:transparent}
+.fitWeekList button>span:first-child{font-size:14px;min-width:37px;text-align:center}
+.fitWeekList button>span:nth-child(2){flex:1}
+.fitWeekList b{font-size:15px}.fitWeekList small{font-size:13px}
+.fitStats{margin-top:25px}
+.fitDataTitle{display:flex;align-items:baseline;gap:13px;margin:18px 0 5px}
+.fitDataTitle b{font:36px/1.4 Georgia,var(--serif);color:var(--leaf)}
+.fitDataTitle small{font-size:15px}.fitDataTitle span{font-size:13px;color:var(--fitMuted)}
+.fitChart{display:block;width:100%;height:auto;margin-bottom:18px}
+.fitChart text{fill:#736f64;font:11px var(--sans)}
+.fitChartBlank{min-height:112px;display:grid;align-items:center;color:var(--fitMuted);font-size:14px;line-height:1.8;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
+.fitRef{margin:18px 0;padding:10px 0}.fitRef summary{color:var(--leaf);font-size:14px;line-height:1.7}
+@container food (min-width:660px){
+ .fitColumns{grid-template-columns:minmax(0,1.15fr) minmax(255px,1fr);gap:clamp(28px,4cqi,56px)}
+ .fitColumns>.fitSide{border-left:1px solid var(--line);padding-left:clamp(22px,3.5cqi,43px)}
+ .fitHeader h1{font-size:34px}.fitTabs{gap:25px}.fitTabs button{font-size:16px}
+ .fitCalendar{margin-top:19px;margin-bottom:27px}
+ .fitDays{gap:9px}
+ .fitDays button{display:flex;flex-direction:row;padding:4px 0;height:51px;gap:9px}
+ .fitHero h2{font-size:clamp(22px,2.8cqi,28px)}
+ .fitHeroText p{font-size:13px}
+ .fitHeroTop{padding:17px 10px 8px 21px}
+ .fitHeroActions{margin-left:21px;margin-right:21px}
+ .fitActions{gap:28px}
+ .fitHero .fitDish{width:42%}
+}
+@container food (max-width:312px){
+ .fitTabs{gap:7px}.fitTabs button{font-size:14px;min-width:31px}
+ .fitHeader h1{font-size:22px}
+ .fitDate{font-size:13px}
+ .fitHeroTop{padding:11px 5px 6px 13px}
+ .fitHero h2{font-size:19px}
+ .fitDays button{height:56px;border-radius:11px}
+ .fitFoodName b{font-size:15px}
+ .fitRow{gap:5px}
+ .fitMealTitle{gap:8px}
+ .fitSmall{padding:9px 14px}
+}
+@media(hover:hover){
+ .fitPage button:not(.green):hover,.fitWindow button:not(.primary):hover,.fitLink:hover{color:#775116}
+ .fitDays button:not([aria-pressed=true]):hover,.fitWeekList button:not(.selected):hover{background:var(--wash)}
+ .fitPage .fitDays button[aria-pressed=true]:hover,.fitChips button[aria-pressed=true]:hover{color:white}
+ .fitHeroTop:hover{background:#dbe5d54a}
+}
+@media(max-width:360px){.fitPair{gap:8px}.fitPair .field{font-size:13px}.fitHeroActions{margin-inline:13px}.fitPair .field input,.fitPair .field select{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){.fitWindow .box{animation:none!important}}
+
+.fitQuick{border-bottom:1px solid var(--line);margin-top:5px}
+.fitQuick+.fitFoodList{margin-top:0}
+.fitShowMove{display:flex;width:100%;min-height:54px;justify-content:flex-start;gap:9px;color:var(--leaf);text-align:left}
+.fitShowMove b{font-size:15px;font-weight:500;line-height:1.5;flex:1}
+.fitShowMove small{font-size:12px;max-width:40%}
+.fitImportLink{border-bottom:1px solid var(--line);width:100%;justify-content:flex-start;padding-bottom:8px;border-radius:0}
+@container food (min-width:660px){.fitQuick{display:none}}
+@media (min-width:860px){.desktop .fitHero .fitDish{width:39%}.desktop .fitCalendar{margin:8px 0 20px}.desktop .fitPage{margin-top:20px}}
+@media (max-width:450px){.fitHeader{margin-top:8px}.fitPage{margin-top:10px}.fitCalendar{margin:9px 0 17px}.fitDays button{height:58px}.fitHeroTop{min-height:136px}.fitMealTitle{min-height:65px}}
 
 /* A journal desk, with an independently scrollable index. */
 body.desktop{--rail:clamp(264px,24vw,324px);--left:var(--rail);--side:#f3f0e9;--railPad:clamp(18px,1.85vw,26px);--pagePad:clamp(32px,5.3vw,108px);--deskBar:61px;--sep:#e8e2d9;--paper:#fcfaf6;font-size:16px}
@@ -854,6 +1020,12 @@ let toastTimer;
 function tip(msg,duration=2400){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.add('show');if(sheet.open)sheet.append($('toast'));toastTimer=setTimeout(()=>{$('toast').classList.remove('show')},duration)}
 function fail(msg){$('warn').hidden=false;$('warn').textContent=msg}
 const iconpaths={
+bowl:'M3 11h18a9 8 0 0 1-18 0ZM8 20h8M7 8a3 3 0 0 1 0-4m4 4a3 3 0 0 1 0-4m4 4 6-6m-2 6 3-3',
+bag:'M5 7h14l2 14H3ZM8 10V6a4 4 0 1 1 8 0v4',
+tick:'M4 12l5 5L20 6',
+run:'M15 4a1.7 1.7 0 1 1 3.4 0A1.7 1.7 0 1 1 15 4ZM5 11l3-3 5-1 3 5 4 1M13 7l-3 7 5 2 2 5M10 14l-3 5-5 1',
+plot:'M4 4v16h16M7 15l4-5 4 3 5-7',
+
 add:'M12 4v16M4 12h16',more:'M4 12h.5M11.8 12h.5M19.5 12h.5',
 book:'M5 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M4 18q0-2 2-2h13M9 3v6l2-1.6L13 9V3',
 back:'M14 5l-7 7 7 7',right:'M10 5l7 7-7 7',down:'M5 9l7 7 7-7',up:'M5 15l7-7 7 7',
@@ -905,7 +1077,7 @@ function confirmBox(title,body,ok,action,back,red=false){
  confirmAction=action;showSheet(title,'<p class="explain">'+html(body)+'</p><div class="two">'+button('sheet-back','取消','soft')+button('confirm',html(ok),'primary'+(red?' danger':''))+'</div>',back||null,'confirm')
 }
 function bottom(active){
-return '<nav aria-label="主导航">'+[['today','book','日记'],['history','calendar','回看'],['settings','settings','设置']].map(([key,ic,t])=>button(key,icon(ic,21)+'<span>'+t+'</span>',key===active?'tab current':'tab')).join('')+'</nav>'
+return '<nav aria-label="主导航">'+[['today','book','日记'],['history','calendar','回看'],['food','bowl','食谱'],['settings','settings','设置']].map(([key,ic,t])=>button(key,icon(ic,21)+'<span>'+t+'</span>',key===active?'tab current':'tab')).join('')+'</nav>'
 }
 function topBar(extra=''){return '<header class="bar">'+button('today',logo+'月牙','brand','回到今天')+'<div class="row">'+extra+'</div></header>'}
 function setRoot(mark,nav){if(sheet.open)hideSheet(true);root.innerHTML='<main>'+mark+'</main>'+bottom(nav);document.documentElement.scrollTop=0;window.scrollTo(0,0)}
@@ -988,6 +1160,7 @@ function readBackup(raw){
   
   for(const [k,r] of Object.entries(e.tips))assert(ident(k)&&map.has(k)&&obj(r)&&typeof r.text==='string'&&typeof r.id==='string'&&(r.minutes==null||typeof r.minutes==='number'));
  }
+ if(d.well!==undefined)validateWell(d.well);
  return d
 }
 function validImage(s){return typeof s==='string'&&s.length<=16000000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(s)}
@@ -1062,16 +1235,18 @@ async function importData(){
  try{const r=await native.call('import',{});previewImport(r.value)}catch(e){tip(e.message||'未选择备份')}
 }
 function previewImport(raw){
+ if(previewWellStarter(raw))return;
  let source;try{source=readBackup(raw)}catch{tip('无法识别这份月牙备份，已有内容未变更。');return}
  let ids=new Set(db.entries.map(e=>e.id)),tids=new Set(db.templates.map(t=>t.id)),fresh=source.entries.filter(e=>!ids.has(e.id)&&hasContent(e)),ts=source.templates.filter(t=>!tids.has(t.id));
+ const addWell=mergeWellData(source.well);
  const empty=db.entries.length===0&&db.templates.length===1&&!db.prefs.bio&&!db.prefs.avoid.length&&!db.prefs.likes.length&&db.templates[0].name==='日常'&&db.templates[0].parts.map(p=>p.kind).join(',')==='quote,task,body,question'&&db.templates[0].parts.every(p=>!p.text)&&db.templates[0].mood&&db.prefs.remember&&!db.prefs.learn;
- if(native?.maxBytes&&new Blob([JSON.stringify(db),JSON.stringify(fresh),JSON.stringify(ts)]).size>native.maxBytes-131072){tip('合并后的数据将超过本机容量，原日记没有变化。',5000);return}
- if(!fresh.length&&!ts.length){tip('没有需要合并的新记录');return}
- confirmBox('从备份恢复？','找到 '+fresh.length+' 篇新记录、'+ts.length+' 个模板。相同编号的记录保留本机版本。连接和通知设置不会导入。','合并',async()=>{
-  hideSheet();db.entries.push(...fresh);
-  if(empty){db.templates=source.templates;db.defaultId=source.defaultId;db.prefs={likes:source.prefs.likes,avoid:source.prefs.avoid,bio:source.prefs.bio,learn:false,remember:true};db.feedback=source.feedback}
+ if(native?.maxBytes&&new Blob([JSON.stringify(db),JSON.stringify(fresh),JSON.stringify(ts),addWell.bytes]).size>native.maxBytes-131072){tip('合并后的数据将超过本机容量，原日记没有变化。',5000);return}
+ if(!fresh.length&&!ts.length&&!addWell.count){tip('没有需要合并的新记录');return}
+ confirmBox('从备份恢复？','找到 '+fresh.length+' 篇新记录、'+ts.length+' 个模板。'+addWell.summary+'相同编号的日记保留本机版本。连接和通知设置不会导入。','合并',async()=>{
+  hideSheet();db.entries.push(...fresh);if(addWell.count)db.well=addWell.value;
+  if(empty&&(fresh.length||ts.length)){db.templates=source.templates;db.defaultId=source.defaultId;db.prefs={likes:source.prefs.likes,avoid:source.prefs.avoid,bio:source.prefs.bio,learn:false,remember:true};db.feedback=source.feedback}
   else db.templates.push(...ts);
-  db.entries.sort((a,b)=>b.created-a.created);cur=null;let ok=await persist(true);historyPage();if(ok)tip('已恢复 '+fresh.length+' 篇')
+  db.entries.sort((a,b)=>b.created-a.created);cur=null;let ok=await persist(true);if(addWell.count&&!fresh.length){cur=byDate(dayKey())[0]||blank();openFood(true)}else historyPage();if(ok)tip('已恢复 '+fresh.length+' 篇日记'+(addWell.count?'和食谱数据':''))
  },dataPage)
 }
 $('backupFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{previewImport(await f.text())}catch{tip('文件读取失败')}};
@@ -1371,6 +1546,1318 @@ async function changeDeleted(id,erase=false){
 }
 
 ;
+const mealBook = [
+  {
+    id: "b01", slot: "breakfast", name: "香蕉燕麦酸奶杯", mins: 5, kcal: 440, protein: 15,
+    tags: ["燕麦", "酸奶", "香蕉", "坚果", "免开火", "可带走"],
+    items: [
+      ["燕麦片", 45, "克", "即食原味，干重"],
+      ["原味酸奶", 200, "克", "无添加糖，全脂"],
+      ["香蕉", 90, "克", "去皮净重"],
+      ["核桃仁", 10, "克", "原味，去壳"]
+    ],
+    steps: [
+      "把即食燕麦和酸奶拌进带盖杯，拧紧后冷藏。",
+      "酸奶杯放进加冰袋的保冷包，香蕉和核桃吃前掰碎铺上。"
+    ],
+    swap: "香蕉可换成去核苹果150克，吃前切丁拌入。"
+  },
+  {
+    id: "b02", slot: "breakfast", name: "鸡蛋牛油果三明治", mins: 8, kcal: 445, protein: 21,
+    tags: ["鸡蛋", "牛油果", "全麦", "牛奶", "可带走"],
+    items: [
+      ["全麦吐司", 70, "克", "即食，按净重"],
+      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"],
+      ["牛油果", 55, "克", "去皮去核净重"],
+      ["番茄", 70, "克", "生，去蒂"],
+      ["纯牛奶", 150, "毫升", "全脂，即饮"]
+    ],
+    steps: [
+      "把全熟鸡蛋和牛油果一起压碎，番茄洗净切片，用厨房纸吸去水分。",
+      "两片吐司夹上蛋泥和番茄，切半包紧，和牛奶一起保冷携带。"
+    ],
+    swap: "牛油果可换成30克原味酸奶拌蛋，再配10克核桃仁。"
+  },
+  {
+    id: "b03", slot: "breakfast", name: "玉米鸡蛋牛奶盒", mins: 4, kcal: 435, protein: 20,
+    tags: ["玉米", "鸡蛋", "牛奶", "免开火", "可带走"],
+    items: [
+      ["甜玉米粒", 160, "克", "熟，沥干"],
+      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"],
+      ["纯牛奶", 250, "毫升", "全脂，即饮"],
+      ["橘子", 100, "克", "去皮去籽净重"]
+    ],
+    steps: [
+      "把熟甜玉米粒沥干装盒，旁边放一枚全熟鸡蛋，保冷携带。",
+      "另带橘子和盒装牛奶，吃前再剥橘子。"
+    ],
+    swap: "熟玉米粒可换成170克去皮熟红薯。"
+  },
+  {
+    id: "b04", slot: "breakfast", name: "苹果肉桂隔夜燕麦", mins: 6, kcal: 450, protein: 15,
+    tags: ["燕麦", "牛奶", "苹果", "坚果", "隔夜", "可带走"],
+    items: [
+      ["燕麦片", 50, "克", "即食原味，干重"],
+      ["纯牛奶", 200, "毫升", "全脂，即饮"],
+      ["苹果", 140, "克", "带皮去核净重"],
+      ["核桃仁", 10, "克", "原味，去壳"],
+      ["肉桂粉", 1, "克", "约一小撮"]
+    ],
+    steps: [
+      "前一晚把即食燕麦、牛奶和肉桂粉拌匀，盖好，在0至4℃冷藏一夜。",
+      "早上把苹果洗净去核切丁，铺在燕麦上，保冷携带，核桃吃前再撒。"
+    ],
+    swap: "不喜欢肉桂可省去，苹果换成等量梨也合适。"
+  },
+  {
+    id: "b05", slot: "breakfast", name: "金枪鱼黄瓜卷", mins: 10, kcal: 410, protein: 27,
+    tags: ["金枪鱼", "黄瓜", "全麦", "酸奶", "可带走"],
+    items: [
+      ["全麦卷饼", 70, "克", "熟制原味饼皮，约1张"],
+      ["金枪鱼", 70, "克", "水浸罐头，沥干"],
+      ["黄瓜", 70, "克", "生，去两头"],
+      ["生菜", 30, "克", "生，取嫩叶"],
+      ["原味酸奶", 30, "克", "无添加糖，全脂"],
+      ["苹果", 150, "克", "带皮去核净重"]
+    ],
+    steps: [
+      "按包装说明把饼皮热软。生菜、黄瓜和苹果洗净，菜叶擦干，黄瓜切条。",
+      "金枪鱼压干水分，用酸奶拌匀，铺在生菜上，加黄瓜条。",
+      "将馅放在饼皮中间，两侧向内折，卷紧包好，保冷携带，配苹果吃。"
+    ],
+    swap: "金枪鱼可换成70克去皮熟鸡胸肉，撕成丝后拌酸奶。"
+  },
+  {
+    id: "b06", slot: "breakfast", name: "红薯酸奶坚果盒", mins: 5, kcal: 455, protein: 15,
+    tags: ["红薯", "酸奶", "蓝莓", "坚果", "免开火", "可带走"],
+    items: [
+      ["红薯", 220, "克", "烤熟，去皮净重"],
+      ["原味酸奶", 200, "克", "无添加糖，全脂"],
+      ["巴旦木", 15, "克", "无盐熟仁"],
+      ["蓝莓", 80, "克", "鲜果，去蒂"]
+    ],
+    steps: [
+      "用冷藏好的熟红薯，去皮切块装入饭盒。蓝莓洗净沥干。",
+      "红薯和酸奶保冷携带，吃前淋上酸奶，撒蓝莓和坚果。"
+    ],
+    swap: "蓝莓可换成90克去皮橘瓣。"
+  },
+  {
+    id: "b07", slot: "breakfast", name: "花生酱香蕉吐司", mins: 4, kcal: 465, protein: 19,
+    tags: ["花生酱", "香蕉", "全麦", "牛奶", "免开火", "可带走"],
+    items: [
+      ["全麦吐司", 60, "克", "即食，按净重"],
+      ["花生酱", 20, "克", "原味无糖"],
+      ["香蕉", 80, "克", "去皮净重"],
+      ["纯牛奶", 200, "毫升", "全脂，即饮"]
+    ],
+    steps: [
+      "把花生酱薄薄抹在两片吐司内侧，香蕉纵向切成薄片。",
+      "把香蕉平铺夹好，轻压后对切，搭配一盒常温纯牛奶，现做尽快吃。"
+    ],
+    swap: "香蕉可换成130克去核苹果薄片，吃起来更脆。"
+  },
+  {
+    id: "b08", slot: "breakfast", name: "芝麻鸡蛋饭团配豆浆", mins: 8, kcal: 415, protein: 21,
+    tags: ["鸡蛋", "米饭", "豆浆", "海苔", "可带走"],
+    items: [
+      ["米饭", 150, "克", "熟重"],
+      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"],
+      ["芝麻", 5, "克", "熟，原味"],
+      ["海苔", 3, "克", "原味即食"],
+      ["无糖豆浆", 250, "毫升", "熟制，即饮"]
+    ],
+    steps: [
+      "准备煮好后1小时内快速冷却并冷藏的米饭。全熟鸡蛋切碎。",
+      "把饭、蛋和芝麻拌匀，用干净保鲜膜分成两个饭团，保冷携带。",
+      "吃前再包海苔，配即饮无糖豆浆，米饭从煮好起24小时内吃完。"
+    ],
+    swap: "不方便冷藏米饭时，用70克全麦吐司夹蛋和芝麻，仍需保冷携带。"
+  },
+  {
+    id: "d01", slot: "dinner", name: "蒜香板腱西兰花饭", mins: 20, kcal: 605, protein: 38,
+    tags: ["板腱", "牛肉", "西兰花", "米饭"],
+    items: [
+      ["板腱牛肉", 130, "克", "生，修去外层肥油"],
+      ["冷冻西兰花", 200, "克", "原味，去浮冰净重"],
+      ["米饭", 210, "克", "熟重"],
+      ["大蒜", 5, "克", "生，去皮"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "西兰花按包装说明煮熟沥干。蒜切末，板腱另用生肉板逆纹切薄片。",
+      "热锅加油，放牛肉摊开，中大火翻炒约3分钟，再加蒜末炒香。",
+      "加入西兰花、生抽和两勺水，翻炒到牛肉完全熟透，盖在热米饭上。"
+    ],
+    swap: "西兰花可换成等重鲜菜花，掰成小朵煮熟再炒。"
+  },
+  {
+    id: "d02", slot: "dinner", name: "番茄虾仁意面", mins: 25, kcal: 580, protein: 40,
+    tags: ["虾仁", "番茄", "意面"],
+    items: [
+      ["意面", 90, "克", "干重"],
+      ["虾仁", 130, "克", "生，解冻去壳沥干"],
+      ["番茄", 200, "克", "生，去蒂"],
+      ["洋葱", 50, "克", "生，去皮"],
+      ["大蒜", 5, "克", "生，去皮"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["盐", 1, "克", "食盐"]
+    ],
+    steps: [
+      "意面按包装时间煮熟，留半杯面汤。番茄、洋葱切丁，蒜切末。",
+      "锅中放油，炒香洋葱和蒜，放番茄和盐，中火炒约5分钟至出汁。",
+      "加虾仁和几勺面汤煮约3分钟，虾肉中心全白不透明后拌入面条收汁。"
+    ],
+    swap: "意面可换成90克干全麦意面，煮面时间按包装调整。"
+  },
+  {
+    id: "d03", slot: "dinner", name: "香菇鸡蛋豆腐盖饭", mins: 18, kcal: 585, protein: 31,
+    tags: ["鸡蛋", "豆腐", "香菇", "米饭"],
+    items: [
+      ["豆腐", 170, "克", "原味老豆腐，沥干"],
+      ["鸡蛋", 1, "个", "生，去壳约50克"],
+      ["小白菜", 150, "克", "生，去根"],
+      ["香菇", 80, "克", "鲜，去硬蒂"],
+      ["米饭", 200, "克", "熟重"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "豆腐切小方块，香菇切片，小白菜切段，鸡蛋打散。",
+      "锅中放油，炒香菇约3分钟，放豆腐、生抽和80毫升水，煮开后焖4分钟。",
+      "放小白菜煮软，绕圈淋入蛋液，盖锅煮至蛋液完全凝固，浇在热饭上。"
+    ],
+    swap: "小白菜可以等量换成上海青，先放菜梗再放菜叶。"
+  },
+  {
+    id: "d04", slot: "dinner", name: "虾仁西兰花炒饭", mins: 20, kcal: 575, protein: 40,
+    tags: ["虾仁", "西兰花", "鸡蛋", "米饭"],
+    items: [
+      ["虾仁", 110, "克", "生，解冻去壳沥干"],
+      ["冷冻西兰花", 180, "克", "原味，去浮冰净重"],
+      ["鸡蛋", 1, "个", "生，去壳约50克"],
+      ["胡萝卜", 50, "克", "生，去皮"],
+      ["米饭", 200, "克", "熟重"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "胡萝卜切小丁煮软，冷冻西兰花按包装煮熟，沥干切小朵，鸡蛋打散。",
+      "锅中放一半油，把蛋炒至凝固盛出。余油炒虾仁约3分钟，至中心全白不透明。",
+      "加米饭和蔬菜炒散，放回鸡蛋，加生抽炒匀，中心热至75℃再盛出。"
+    ],
+    swap: "胡萝卜丁可换成50克沥干的熟甜玉米粒。"
+  },
+  {
+    id: "d05", slot: "dinner", name: "白萝卜炖牛肋条配饭", mins: 110, kcal: 620, protein: 30,
+    tags: ["牛肋条", "牛肉", "萝卜", "米饭", "慢炖"],
+    items: [
+      ["牛肋条", 130, "克", "生，去骨修掉外层肥油"],
+      ["白萝卜", 200, "克", "生，去皮"],
+      ["胡萝卜", 60, "克", "生，去皮"],
+      ["米饭", 190, "克", "熟重"],
+      ["生姜", 5, "克", "生，去皮"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "萝卜切滚刀块，姜切片，牛肋条切约2厘米块。小炖锅放牛肉、姜和约600毫升冷水。",
+      "大火煮开撇沫，不另加油。加盖小火炖约65分钟，水少时补开水。",
+      "加两种萝卜和生抽，再炖约25分钟，牛肉能用筷子轻松戳透就配热饭吃。"
+    ],
+    swap: "可换成同重去明显肥油的牛腩，按肉质延长炖煮时间。"
+  },
+  {
+    id: "d06", slot: "dinner", name: "香菇鸡腿糙米饭", mins: 23, kcal: 605, protein: 40,
+    tags: ["鸡肉", "鸡腿", "香菇", "糙米", "杂粮"],
+    items: [
+      ["鸡腿肉", 150, "克", "生，去皮去骨"],
+      ["香菇", 100, "克", "鲜，去硬蒂"],
+      ["彩椒", 150, "克", "红甜椒，生，去籽"],
+      ["糙米饭", 220, "克", "熟重"],
+      ["生姜", 5, "克", "生，去皮"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "香菇、彩椒和姜切片。另用生肉板把去皮鸡腿肉切成约2厘米的小块。",
+      "热油炒香姜片，下鸡肉翻炒约4分钟。加香菇、生抽和60毫升水，煮开焖5分钟。",
+      "加入彩椒再炒约3分钟，鸡肉最厚处达到75℃并熟透后，配热糙米饭吃。"
+    ],
+    swap: "糙米饭可换成同重的熟杂粮饭，口感更丰富。"
+  },
+  {
+    id: "d07", slot: "dinner", name: "黑椒洋葱板腱乌冬", mins: 18, kcal: 570, protein: 37,
+    tags: ["板腱", "牛肉", "洋葱", "乌冬面"],
+    items: [
+      ["板腱牛肉", 130, "克", "生，修去外层肥油"],
+      ["乌冬面", 250, "克", "煮熟沥干后的重量"],
+      ["洋葱", 90, "克", "生，去皮"],
+      ["小白菜", 160, "克", "生，去根"],
+      ["食用油", 9, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"],
+      ["黑胡椒", 1, "克", "现磨"]
+    ],
+    steps: [
+      "乌冬面按包装煮好沥干。洋葱切丝，白菜切段，板腱另用生肉板逆纹切薄片。",
+      "热油炒软洋葱，拨到锅边，铺入板腱翻炒约3分钟。",
+      "加白菜、乌冬面、生抽和两勺水，翻炒到牛肉熟透、面条挂汁，撒黑胡椒。"
+    ],
+    swap: "乌冬面可换成约70克干挂面，煮熟沥干再炒。"
+  },
+  {
+    id: "d08", slot: "dinner", name: "白菜虾仁豆腐汤饭", mins: 20, kcal: 585, protein: 44,
+    tags: ["虾仁", "豆腐", "白菜", "米饭"],
+    items: [
+      ["虾仁", 100, "克", "生，解冻去壳沥干"],
+      ["豆腐", 160, "克", "原味老豆腐，沥干"],
+      ["大白菜", 220, "克", "生，去根"],
+      ["香菇", 80, "克", "鲜，去硬蒂"],
+      ["米饭", 200, "克", "熟重"],
+      ["生姜", 5, "克", "生，去皮"],
+      ["香油", 5, "克", "芝麻油"],
+      ["生抽", 8, "克", "调味用"]
+    ],
+    steps: [
+      "白菜梗和叶分开切，豆腐切小块，香菇和姜切片。锅里加350毫升水，放姜和香菇煮开。",
+      "放白菜梗和豆腐煮5分钟，再下虾仁和菜叶，复沸后煮约3分钟。",
+      "确认虾肉中心全白不透明，加生抽、香油，连汤浇在热米饭上。"
+    ],
+    swap: "大白菜可换成等量娃娃菜，菜梗切薄更易煮软。"
+  },
+  {
+    id: "d09", slot: "dinner", name: "青椒板腱土豆盘", mins: 28, kcal: 605, protein: 36,
+    tags: ["板腱", "牛肉", "青椒", "土豆"],
+    items: [
+      ["板腱牛肉", 130, "克", "生，修去外层肥油"],
+      ["土豆", 330, "克", "生，洗净带皮"],
+      ["青椒", 160, "克", "生，去籽"],
+      ["洋葱", 80, "克", "生，去皮"],
+      ["食用油", 10, "克", "菜籽油"],
+      ["生抽", 8, "克", "调味用"],
+      ["黑胡椒", 1, "克", "现磨"]
+    ],
+    steps: [
+      "土豆洗净切2厘米块，沸水煮约12分钟至能戳透，沥干。青椒、洋葱切块，板腱另板切片。",
+      "不粘锅用一半油把土豆煎至边缘金黄，盛出。余油炒香洋葱，铺开牛肉翻炒约3分钟。",
+      "加入青椒、生抽和黑胡椒炒至牛肉全熟，倒回土豆翻匀。"
+    ],
+    swap: "青椒可换成等重的红黄甜椒，味道更甜。"
+  },
+  {
+    id: "d10", slot: "dinner", name: "柠檬三文鱼西兰花饭", mins: 22, kcal: 645, protein: 38,
+    tags: ["三文鱼", "西兰花", "米饭"],
+    items: [
+      ["三文鱼", 135, "克", "生，去皮去刺"],
+      ["冷冻西兰花", 200, "克", "原味，去浮冰净重"],
+      ["米饭", 200, "克", "熟重"],
+      ["柠檬汁", 10, "克", "鲜榨"],
+      ["食用油", 5, "克", "菜籽油"],
+      ["盐", 1, "克", "食盐"]
+    ],
+    steps: [
+      "西兰花按包装说明煮熟沥干。三文鱼用厨房纸吸去水分，切约2厘米厚的块，撒盐。",
+      "不粘锅放油，中火每面煎约3至4分钟，至鱼肉中心达到63℃，不透明且易分层。",
+      "盛在热米饭旁，西兰花铺在另一侧，吃前淋鲜柠檬汁。"
+    ],
+    swap: "没有柠檬可换成5克米醋，拌在西兰花里。"
+  },
+  {
+    id: "d11", slot: "dinner", name: "番茄鸡蛋豆腐面", mins: 22, kcal: 570, protein: 35,
+    tags: ["番茄", "鸡蛋", "豆腐", "荞麦面"],
+    items: [
+      ["荞麦面", 75, "克", "干重"],
+      ["豆腐", 150, "克", "原味老豆腐，沥干"],
+      ["鸡蛋", 1, "个", "生，去壳约50克"],
+      ["番茄", 220, "克", "生，去蒂"],
+      ["菠菜", 80, "克", "生，去根"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["生抽", 6, "克", "调味用"]
+    ],
+    steps: [
+      "荞麦面按包装煮熟捞出，菠菜洗净焯熟。番茄切丁，豆腐切小块，鸡蛋打散。",
+      "锅中放油，番茄炒约4分钟至出汁，加300毫升水、生抽和豆腐，煮开后再煮4分钟。",
+      "淋入蛋液，等蛋花完全凝固，放菠菜和面条，煮至面条热透。"
+    ],
+    swap: "荞麦面可换成75克干挂面，选低盐面条更合适。"
+  },
+  {
+    id: "d12", slot: "dinner", name: "彩椒虾仁藜麦饭", mins: 18, kcal: 605, protein: 44,
+    tags: ["虾仁", "彩椒", "藜麦", "杂粮"],
+    items: [
+      ["藜麦饭", 220, "克", "纯藜麦，熟重"],
+      ["虾仁", 140, "克", "生，解冻去壳沥干"],
+      ["彩椒", 160, "克", "红甜椒，生，去籽"],
+      ["香菇", 70, "克", "鲜，去硬蒂"],
+      ["甜玉米粒", 80, "克", "熟，沥干"],
+      ["大蒜", 5, "克", "生，去皮"],
+      ["柠檬汁", 10, "克", "鲜榨"],
+      ["食用油", 8, "克", "菜籽油"],
+      ["盐", 1, "克", "食盐"]
+    ],
+    steps: [
+      "彩椒切丁，香菇切薄片，蒜切末。虾仁用厨房纸吸干水分。",
+      "热油炒香蒜末和香菇，约3分钟后放虾仁、彩椒翻炒至虾肉中心全白不透明。",
+      "加熟藜麦、玉米和盐炒至均匀热透，关火淋柠檬汁。"
+    ],
+    swap: "藜麦饭可换成等重熟糙米饭，用锅铲轻轻拨散再炒。"
+  },
+  {
+    id: "s01", slot: "snack", name: "香蕉配牛奶", mins: 2, kcal: 210, protein: 7,
+    tags: ["香蕉", "牛奶", "免开火", "可带走"],
+    items: [
+      ["香蕉", 100, "克", "去皮净重"],
+      ["纯牛奶", 200, "毫升", "全脂，即饮"]
+    ],
+    steps: [
+      "带一根小香蕉和一盒牛奶，吃前再剥皮。",
+      "早上赶时间可以先喝牛奶，香蕉留到上午。"
+    ],
+    swap: "牛奶可换成250毫升即饮无糖豆浆。"
+  },
+  {
+    id: "s02", slot: "snack", name: "蓝莓巴旦木酸奶", mins: 3, kcal: 210, protein: 8,
+    tags: ["蓝莓", "酸奶", "坚果", "免开火", "可带走"],
+    items: [
+      ["原味酸奶", 150, "克", "无添加糖，全脂"],
+      ["蓝莓", 80, "克", "鲜果，去蒂"],
+      ["巴旦木", 12, "克", "无盐熟仁"]
+    ],
+    steps: [
+      "蓝莓用流动水洗净沥干，装进小盒，和酸奶一起保冷携带。",
+      "吃前拌入冷藏酸奶，最后撒上巴旦木。"
+    ],
+    swap: "蓝莓可换成100克去核苹果丁。"
+  },
+  {
+    id: "s03", slot: "snack", name: "鸡蛋番茄吐司", mins: 5, kcal: 195, protein: 12,
+    tags: ["鸡蛋", "全麦", "番茄", "免开火", "可带走"],
+    items: [
+      ["全麦吐司", 40, "克", "即食，按净重"],
+      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"],
+      ["番茄", 100, "克", "生，去蒂"]
+    ],
+    steps: [
+      "熟鸡蛋去壳切片，番茄洗净切片吸去水分。",
+      "把吐司对半切开夹入蛋片，番茄分装，保冷携带，吃前再夹入。"
+    ],
+    swap: "番茄可换成等重黄瓜片，吃起来更爽脆。"
+  },
+  {
+    id: "s04", slot: "snack", name: "毛豆仁配橘子", mins: 3, kcal: 195, protein: 13,
+    tags: ["毛豆", "橘子", "免开火", "可带走"],
+    items: [
+      ["毛豆仁", 100, "克", "煮熟，去荚沥干"],
+      ["橘子", 140, "克", "去皮去籽净重"]
+    ],
+    steps: [
+      "冷藏的熟毛豆仁沥干装盒，保冷携带。冷冻生毛豆要先按包装煮熟。",
+      "搭配一个大橘子，吃前再剥。"
+    ],
+    swap: "橘子可换成等重去核苹果。"
+  },
+  {
+    id: "s05", slot: "snack", name: "红薯配无糖豆浆", mins: 3, kcal: 220, protein: 10,
+    tags: ["红薯", "豆浆", "免开火", "可带走"],
+    items: [
+      ["红薯", 150, "克", "烤熟，去皮净重"],
+      ["无糖豆浆", 200, "毫升", "熟制，即饮"]
+    ],
+    steps: [
+      "烤熟后冷藏的红薯去皮切小块，装盒保冷携带。",
+      "配一盒熟制无糖豆浆，吃前再开封。"
+    ],
+    swap: "红薯可换成140克熟甜玉米粒。"
+  }
+];
+
+;
+// Optional local-only data. Viewed plans never create a diary or a daily log.
+const fitNames={breakfast:'早餐',lunch:'午餐',dinner:'晚餐',snack:'加餐'};
+const fitSlots=Object.keys(fitNames), fitRecipes=Object.fromEntries(mealBook.map(m=>[m.id,m]));
+const fitStock=['板腱','牛肋条','虾仁','西兰花','鸡蛋','豆腐','鸡肉','三文鱼'];
+const fitTraining=['core','dance','stretch','back','steps','boxing','cycle','walk','rest','easy'];
+const fitDefaults=()=>({lunch:600,quick:true,favorites:[],schedule:'jazz',weekend:'sat',boxing:0,mode:'habit',height:null});
+const freshWell=()=>({v:1,days:{},plans:{}});
+const fitPrefs=()=>db.well?.prefs||fitDefaults();
+const fitLog=d=>db.well?.days[d]||{};
+const fitDayIndex=d=>(asDate(d).getDay()+6)%7;
+const fitMonday=d=>shift(d,-fitDayIndex(d));
+const fitWeek=d=>Array.from({length:7},(_,i)=>shift(fitMonday(d),i));
+const fitShort=d=>Number(d.slice(5,7))+'/'+Number(d.slice(-2));
+const fitSum=xs=>xs.reduce((a,b)=>a+b,0);
+const fitR=x=>Math.round(x*10)/10;
+const fitAvg=xs=>xs.length?fitR(fitSum(xs)/xs.length):null;
+const fitDate=d=>validDate(d)&&d>='1900-01-01'&&d<='9998-12-31';
+const fitBmi=(jin,h)=>jin/2/((h/100)**2);
+const fitRanges={jin:[20,900],waist:[20,350],fat:[1,85],dance:[0,1440],aerobic:[0,1440],strength:[0,1440],gentle:[0,1440],steps:[0,200000],kcal:[0,15000],protein:[0,800],lunch:[1,5000],height:[100,250]};
+const fitMoveKeys=['dance','aerobic','strength','gentle'];
+const fitMinutes=d=>fitSum(fitMoveKeys.map(k=>d[k]||0));
+function validateWell(w){
+ const check=v=>{if(!v)throw Error('invalid-well')};
+ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ const str=(x,l)=>typeof x==='string'&&x.length<=l;
+ const keys=(x,set)=>check(obj(x)&&Object.keys(x).every(k=>set.includes(k)));
+ const number=(n,a,b,int=false)=>check(Number.isFinite(n)&&n>=a&&n<=b&&(!int||Number.isInteger(n)));
+ const inRange=(k,n)=>number(n,...fitRanges[k],!['jin','waist','fat','height','protein'].includes(k));
+ keys(w,['v','prefs','plans','days','reference']);
+ check(w.v===1&&obj(w.plans)&&obj(w.days));
+ if(w.prefs!==undefined){
+  const p=w.prefs;keys(p,Object.keys(fitDefaults()));inRange('lunch',p.lunch);
+  check(typeof p.quick==='boolean'&&Array.isArray(p.favorites)&&p.favorites.length<=fitStock.length&&p.favorites.every(t=>fitStock.includes(t))&&new Set(p.favorites).size===p.favorites.length);
+  check(['habit','maintain'].includes(p.mode)&&['jazz','walk'].includes(p.schedule)&&['sat','sun'].includes(p.weekend));
+  number(p.boxing,0,5,true);if(p.height!==null)inRange('height',p.height)
+ }
+ if(w.reference!==undefined){
+  const r=w.reference;keys(r,['when','fat','bmi','muscle','water','bmr','visceral','protein','bone']);
+  check(str(r.when,32)&&r.when.trim()&&Object.keys(r).length>1);
+  for(const k of Object.keys(r))if(k!=='when')number(r[k],0,k==='bmr'?10000:k==='muscle'?900:100)
+ }
+ for(const [date,plan] of Object.entries(w.plans)){
+  check(fitDate(date));keys(plan,['breakfast','dinner','snack','move']);
+  for(const [k,val] of Object.entries(plan))check(typeof val==='string'&&(k==='move'?fitTraining.includes(val):fitRecipes[val]?.slot===k));
+ }
+ for(const [date,day] of Object.entries(w.days)){
+  check(fitDate(date));keys(day,['jin','waist','fat','steps',...fitMoveKeys,'activity','feeling','notes','meals','rest','stability']);
+  check(Object.keys(day).length>0);
+  for(const k of ['jin','waist','fat','steps',...fitMoveKeys])if(day[k]!==undefined)inRange(k,day[k]);
+  check(fitMinutes(day)<=1440);
+  if(day.feeling!==undefined)check(['轻松','刚好','累了','不舒服'].includes(day.feeling));
+  if(day.stability!==undefined)check(['要扶一下','能稳住','左右都稳'].includes(day.stability));
+  if(day.activity!==undefined)check(str(day.activity,70));
+  if(day.rest!==undefined)check(day.rest===true&&!fitMinutes(day));
+  if(day.notes!==undefined)check(str(day.notes,700));
+  if(day.meals!==undefined){
+   keys(day.meals,fitSlots);check(Object.keys(day.meals).length);
+   for(const [slot,m] of Object.entries(day.meals)){
+    keys(m,['skip','name','kcal','protein','id']);
+    if(m.skip===true){check(Object.keys(m).length===1);continue}
+    check(m.skip===undefined&&str(m.name,100)&&m.name.trim());
+    if(m.id!==undefined)check(typeof m.id==='string'&&fitRecipes[m.id]?.slot===slot);
+    for(const n of ['kcal','protein'])if(m[n]!==undefined)inRange(n,m[n]);
+   }
+  }
+ }
+ return w
+}
+function fitCountText(w=db.well){return Object.keys(w?.days||{}).length+' 天记录 · '+Object.keys(w?.plans||{}).length+' 天自选安排'}
+function mergeWellData(incoming){
+ const current=db.well||freshWell(),value=clone(current),extra=freshWell();
+ if(!incoming)return {value,bytes:'',count:0,summary:''};
+ let count=0,detail=[];
+ for(const [k,txt] of [['prefs','个人设置'],['reference','体脂秤参考']])if(incoming[k]&&!value[k]){extra[k]=value[k]=clone(incoming[k]);count++;detail.push(txt)}
+ for(const [k,txt] of [['days','天身体或饮食记录'],['plans','天自选安排']]){
+  for(const [day,v] of Object.entries(incoming[k]))if(!value[k][day]){extra[k][day]=value[k][day]=clone(v);count++}
+  if(Object.keys(extra[k]).length)detail.push(Object.keys(extra[k]).length+' '+txt);
+ }
+ return {value,count,bytes:JSON.stringify(extra),summary:(detail.length?'另含'+detail.join('、')+'。':'')+'同日的身体饮食记录、自选安排和已有个人设置，分别保留本机版本。'}
+}
+// A separate, explicitly previewed starter file never changes journal entries.
+function previewWellStarter(raw){
+ let s;try{s=JSON.parse(raw)}catch{return false}
+ if(s?.schema!=='yueya-well-1')return false;
+ try{validateWell(s.well)}catch{tip('食谱资料格式不完整，本机没有变化');return true}
+ const add=mergeWellData(s.well);
+ if(!add.count){tip('这些资料本机已经有了，不会覆盖');return true}
+ if(native?.maxBytes&&new Blob([JSON.stringify(db),add.bytes]).size>native.maxBytes-131072){tip('空间不足，本机内容没有变化');return true}
+ const stats=Object.entries(s.well.days).filter(([,v])=>v.jin).map(([k,v])=>k+' 体重 '+v.jin+' 斤');
+ let intro=stats.slice(0,2).join('、');
+ if(s.well.reference)intro+=(intro?'。':'')+s.well.reference.when+' 仅作参考，不计入趋势';
+ confirmBox('导入本机食谱资料？',add.summary+(intro?intro+'。':'')+'仅存于当前日记库，不会写进日记或发给 AI。','导入',async()=>{
+  db.well=add.value;hideSheet();const ok=await persist(true);openFood(true);if(ok)tip('已导入，内容仅在本机')
+ },dataPage);return true
+}
+function fitBaseMeals(date,p){
+ const i=fitDayIndex(date),m=fitMonday(date),alternate=Math.abs(Math.floor(Date.parse(m+'T00:00:00Z')/604800000))%2;
+ const breakfast=(p.quick?['b01','b03','b06','b07','b04','b02','b08']:['b05','b02','b08','b04','b01','b03','b06']);
+ const basic=alternate?['d01','d02','d03','d04','d07','d06','d05']:['d08','d09','d11','d12','d01','d10','d05'];
+ // Spread favourites over the week while retaining variety and keeping slow braises on weekends.
+ const menu=basic.slice(),cand=mealBook.filter(r=>r.slot==='dinner'&&r.mins<=35);
+ const score=r=>p.favorites.filter(f=>r.tags.includes(f)).length;
+ if(p.favorites.length){
+  let used=new Set(menu);
+  for(const j of [0,1,4,5]){
+   const opt=cand.filter(r=>!used.has(r.id)&&score(r)>score(fitRecipes[menu[j]])).sort((a,b)=>score(b)-score(a))[0];
+   if(opt){used.delete(menu[j]);used.add(opt.id);menu[j]=opt.id}
+  }
+ }
+ const dateNumber=asDate(date).getDate();
+ return {breakfast:breakfast[(i+(alternate?0:2))%7],dinner:menu[i],snack:['s01','s02','s03','s04','s05'][(dateNumber+2)%5]}
+}
+function fitBaseMove(d,p){
+ const i=fitDayIndex(d);
+ if(i<5)return ['core',p.schedule==='jazz'?'dance':'walk','stretch','back',p.schedule==='jazz'?'steps':'walk'][i];
+ if(i!==(p.weekend==='sat'?5:6))return 'rest';
+ return Math.ceil(asDate(d).getDate()/7)<=p.boxing?'boxing':p.schedule==='jazz'?'cycle':'walk'
+}
+function fitPlan(d,p=fitPrefs()){
+ return {...fitBaseMeals(d,p),move:fitBaseMove(d,p),...(db.well?.plans[d]||{})}
+}
+function fitRecipe(slot,d){
+ if(slot==='lunch')return {name:'食堂午餐',slot:'lunch',kcal:fitPrefs().lunch,protein:null};
+ return fitRecipes[fitPlan(d)[slot]]
+}
+function fitWindow(end,n){return Array.from({length:n},(_,i)=>shift(end,1+i-n)).map(d=>({date:d,...fitLog(d)}))}
+function fitWindowStats(end,n){
+ const days=fitWindow(end,n),weights=days.map(e=>e.jin).filter(Boolean);
+ return {weights,mean:fitAvg(weights),active:days.filter(e=>fitMinutes(e)>0).length,strength:days.filter(e=>e.strength>0).length,dance:days.filter(e=>e.dance>0).length,minutes:fitSum(days.map(fitMinutes)),meals:fitSum(days.map(e=>Object.values(e.meals||{}).filter(m=>!m.skip).length))}
+}
+
+;
+// General, self-paced movement sessions. Minutes are plans, never credited as exercise automatically.
+const fitTrainingBook = {
+ core:{
+  name:'臀桥与核心控制',kind:'力量 A',time:'20–25 分钟',icon:'strength',fill:{strength:20},
+  tools:'瑜伽垫、稳固无滚轮的椅子、轻弹力带',
+  aim:'练习在手脚移动时稳住躯干，给换重心打基础。',
+  blocks:[
+   ['热身 · 4 分钟','慢踏步、肩绕环、髋关节轻折叠。椅背抵墙，双脚能平踩地面。'],
+   ['椅子坐站 · 6–8 次','脚与髋同宽，髋往后坐，膝盖跟脚尖同向。身体稍前倾，整脚掌踩地站起，慢慢坐下。'],
+   ['臀桥 · 8 次','仰卧屈膝，呼气把髋抬到肩、髋、膝接近一线，停一秒再落下。腰不向上顶。'],
+   ['四点跪姿伸展 · 每侧 4 次','手在肩下，膝在髋下。先只向后滑一只脚，骨盆不歪再尝试抬对侧手，稳两秒。'],
+   ['墙面俯卧撑 · 6–8 次','手略宽于肩，脚踩稳，头背髋保持一线。肘斜向后屈再推回，离墙越近越轻松。'],
+   ['弹力带外旋 · 8 次','双肘屈曲贴身，双手握轻带，慢慢向外分开再收回，不耸肩。没有合适的带就空手。'],
+   ['收尾 · 3 分钟','边走边慢慢呼吸，放松臀腿和双肩。']
+  ]
+ },
+ dance:{
+  name:'爵士 · 律动与换重心',kind:'居家爵士 A',time:'20 分钟',icon:'dance',fill:{dance:20},
+  tools:'平整防滑的空地、稳定支撑物、喜欢的音乐',
+  aim:'脚落稳再动上身。先把一个八拍跳顺，手臂可以明天再加。',
+  blocks:[
+   ['热身 · 5 分钟','穿合脚运动鞋，小步原地走、侧并步、轻摆手。不要站在瑜伽垫边缘跳舞。'],
+   ['律动与分离 · 4 分钟','膝盖微屈，跟拍轻轻下沉、回中。双手放在髋旁，胸廓小幅向右、回中、向左、回中。腰不前顶。'],
+   ['第一个八拍 · 4 分钟','1 右脚向右，2 左脚点地，3 左脚向左，4 右脚点地。5–8 再来一次，每次都把重心交给迈步脚。'],
+   ['第二个八拍 · 4 分钟','1–2 右脚斜前迈、左脚点，3–4 左脚退回、右脚点。5–8 换左脚领步。试着把两个八拍连在一起。'],
+   ['慢下来 · 3 分钟','放慢到能轻松说话。可扶墙，左右脚各站稳 5 秒，比较两侧感受。']
+  ]
+ },
+ stretch:{
+  name:'胸背和髋腿舒展',kind:'拉伸日',time:'12 分钟',icon:'gentle',fill:{gentle:12},
+  tools:'瑜伽垫、墙面，可选泡沫轴',
+  aim:'缓解久坐后的僵硬。只到微微牵拉，保持呼吸，不压痛点。',
+  blocks:[
+   ['热身 · 3 分钟','室内慢走、活动肩踝和手腕，让身体暖起来。'],
+   ['胸背 · 3 分钟','侧卧屈膝，双手向前，随呼气把上侧手臂向后打开，双膝保持相叠。每侧慢做 4 次，不强求手贴地。'],
+   ['髋前侧与小腿 · 4 分钟','扶墙前后站，后膝微屈，骨盆轻收向前移动，感受髋前侧。再把后脚跟踩实，轻拉小腿。每个动作每侧约 20 秒，重复两轮。'],
+   ['放松 · 2 分钟','可在垫上用泡沫轴轻滚大腿前侧肌肉，每处 5–30 秒，避开骨点、膝关节及伤处。也可以躺下平静呼吸。']
+  ]
+ },
+ back:{
+  name:'肩背与单腿稳定',kind:'力量 B',time:'20–25 分钟',icon:'strength',fill:{strength:20},
+  tools:'轻弹力带、瑜伽垫、稳固支撑物',
+  aim:'练上背、髋和腹部配合，肩膀放松，转移重心时身体少晃。',
+  blocks:[
+   ['热身 · 4 分钟','慢踏步，手臂自然摆动，做几次无负重的髋折叠。'],
+   ['髋折叠 · 8 次','背对墙小半步，双膝微屈，臀部向后轻触墙再站起。脊柱保持舒适，不弓背或挺腰。'],
+   ['弹力带划船 · 8–10 次','轻带固定在胸腹高度的专用稳固锚点，肘贴近躯干向后拉，慢放回。没有可靠锚点，就改双肘贴身、手持轻带向外打开。'],
+   ['墙面俯卧撑 · 6–8 次','手撑墙面，身体一线靠近墙再推开，脖子放松，肩膀远离耳朵。'],
+   ['仰卧交替滑脚 · 每侧 5 次','仰卧屈膝踩地。呼气把一只脚向前慢慢滑，再滑回。腰背和肋骨保持稳定，两侧交替。'],
+   ['扶墙单腿站 · 每侧 2 次','手指轻扶稳定支撑，脚抬离地面一点，坚持 5–10 秒。骨盆平稳，支撑膝别锁死。'],
+   ['收尾 · 3 分钟','慢走，轻轻转动肩膀，放松小腿。']
+  ]
+ },
+ steps:{
+  name:'爵士 · 停拍与定点',kind:'居家爵士 B',time:'20 分钟',icon:'dance',fill:{dance:20},
+  tools:'平整空地、可扶的墙、熟悉的慢歌',
+  aim:'用一小段组合找回跳舞的感觉。先求停得住，再加速度。',
+  blocks:[
+   ['热身 · 5 分钟','逐渐加速踏步、侧并步，配合小幅摆臂。留出四周空间。'],
+   ['重心准备 · 3 分钟','扶墙，左右换重心，另一脚只轻点地。脚掌均匀受力，膝盖朝脚尖方向。'],
+   ['第一个八拍 · 4 分钟','1 右脚侧迈，2 左脚并步，3 右脚再迈，4 左脚点地停住。5–8 反向回来，停拍时骨盆不歪。'],
+   ['第二个八拍 · 5 分钟','1–2 右、左各走一步，3–4 停住小幅开臂，5–6 右、左各退一步，7–8 合臂定住。跟上一组连跳，换脚领步。'],
+   ['收尾 · 3 分钟','小步走至呼吸放缓。回想最后一个停拍能否自然呼吸，再记下左右两侧是否稳定。']
+  ]
+ },
+ boxing:{
+  name:'拳击课',kind:'周末有氧',time:'按课程节奏',icon:'aerobic',fill:{},
+  tools:'合适的护具、饮水，按教练指导练习',
+  aim:'这堂课就是今天的训练。可以与周日休息对调，不用再叠加骑行。',
+  blocks:[
+   ['开始前','告诉教练近期运动量，当天不舒服可改练轻步法或休息。按课程热身，护具佩戴好。'],
+   ['上课时','先练步法和基础靶练，出拳不锁死肘，转体让脚跟随，不强拧膝。回归期避开实战对抗。'],
+   ['结束后','按课程放松、补水，下一餐照常。把实际训练分钟填入有氧栏。']
+  ]
+ },
+ cycle:{
+  name:'轻松骑行',kind:'周末有氧',time:'30 分钟',icon:'aerobic',fill:{aerobic:30},
+  tools:'车况正常的自行车、头盔、平坦路线',
+  aim:'没有拳击课的周末，换一次轻松骑行。天气不适合就改步行。',
+  blocks:[['热身 · 5 分钟','检查刹车和轮胎，戴好头盔。选安全路线，低阻力慢骑。'],['巡航 · 20 分钟','以能说完整句子的速度骑。阻力轻一点，不追距离；累了可提前折返。'],['放松 · 5 分钟','平缓减速，安全停车后走一走，补充水分。']]
+ },
+ walk:{
+  name:'出门走一走',kind:'步行',time:'15–25 分钟',icon:'aerobic',fill:{aerobic:15},
+  tools:'合脚的鞋，平坦的路面',aim:'可以拆成几次完成。忙的时候先走 5 分钟也可以。',blocks:[['热身 · 3 分钟','先轻松走，再慢慢加快。'],['步行 · 9–19 分钟','能交谈但唱歌吃力时大约是中等强度。先选舒适的速度。'],['放松 · 3 分钟','减速，缓一缓再坐下。']]
+ },
+ easy:{
+  name:'只动一小会儿',kind:'经期或疲惫日',time:'按体感 0–8 分钟',icon:'gentle',fill:{gentle:5},
+  tools:'找个舒服的位置，随时可以停下',aim:'愿意动就挑一项，不想动可以直接休息。今天没有需要补的课。',blocks:[['坐着缓一缓 · 1 分钟','双脚踩地，把肩膀放下来，自然呼吸。'],['屋里慢走 · 2–5 分钟','按自己舒服的速度走，不追心率。'],['动动肩踝 · 1–2 分钟','坐稳后轻轻转肩、点脚尖。疼痛或头晕就停下；明显异常或痛经突然加重请及时就医。']]
+ },
+ rest:{name:'安心休息',kind:'休息日',time:'不用计时',icon:'gentle',fill:{rest:true},tools:'无需器械',aim:'照常吃饭，留一点时间睡觉和放松。今天不欠明天一次训练。',blocks:[['今天随意','散散步、听歌、早点休息都好。想换成活动或把周末两天对调，可以在安排里更换。']]}
+};
+function fitCoaching(type){
+ const k=fitTrainingBook[type].icon;
+ if(k==='strength')return '刚开始每个动作做一轮，之间歇 45–90 秒，动作变形就停。两次练完仍舒服再加至两轮。弹力带先检查裂口，不要朝脸拉。';
+ if(k==='dance')return '从小幅、慢速和脚步开始。两侧都能停稳再加手臂，最后才提速。先不做跳跃、快转或大幅甩头。';
+ return ''
+}
+
+;
+function fitDishArt(meal) {
+  const n = ['d01','d02','d03','d04','d05','d06','d07','d08','d09','d10','d11','d12'].indexOf(meal && meal.id) + 1 || 1;
+  const ink = '#72543d', ivory = '#fffdf1';
+  const path = (d, fill, stroke='none', w=1.5) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const pen = (d, color, w=1.5) => path(d,'none',color,w);
+  const oval = (x,y,rx,ry,fill,stroke='none',w=1) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const group = (shape,x,y,a=0,s=1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${shape}</g>`;
+  const repeat = (count,draw) => Array.from({length:count},(_,i)=>draw(i)).join('');
+  const draw = (shape,...places) => places.map(p=>group(shape,...p)).join('');
+  const broth = n===8 || n===11, rim = broth ? '#66887c' : '#87a08f';
+  const plate = oval(2,5,102,101,'#9472472e') + oval(0,2,102,101,'#d6ceae',ink,1.4)
+    + oval(0,0,102,101,'#fffcf0','#615c4a',1.5) + oval(0,0,99,98,'none',rim,1.8)
+    + pen('M-95 6Q-96 -42 -59 -74M42 85Q76 70 90 32','#cad5bc',1.2)
+    + repeat(8,i=>group(path('M-1 -93Q-5 -98 -10 -94Q-6 -91 -1 -93M2 -93Q5 -89 10 -93Q6 -96 2 -93',rim)+oval(-14,-92,1,1,'#b4a664'),0,0,i*45+8))
+    + oval(0,0,87,86,'#e8e2c9','#b1b19a',1.2)+oval(0,1,84,83,'#fffbec');
+  // Rice, toasted grains and fine ripples are drawn as a few continuous ink layers.
+  function flecks(count,radius,kind,color,width,phase=0) {
+    return pen(repeat(count,i=>{
+      const t = (i+phase)*2.4, r = radius*Math.sqrt((i+.25)/count);
+      const x = Math.round(Math.cos(t)*r), y = Math.round(Math.sin(t)*r), k=(i+phase)%5;
+      return 'M'+x+' '+y+(kind==='rice'?['q2 -2 4 -1','l1 4','q-1 2 -4 3','l-3 -3','l4 1'][k]:kind==='ring'?'a2 2 0 1 1 1 2':'l.4 .5');
+    }),color,width);
+  }
+  const mound = 'M-80 4Q-85 -8 -78 -16Q-78 -30 -68 -37Q-67 -52 -53 -55Q-48 -68 -32 -70Q-26 -78 -15 -76Q-6 -84 7 -78Q22 -80 28 -73Q43 -74 47 -65Q62 -61 64 -49Q77 -42 75 -29Q84 -21 79 -7Q85 5 78 15Q79 30 69 35Q67 51 56 54Q49 66 38 66Q31 76 19 74Q11 83 -1 78Q-15 83 -25 76Q-41 77 -47 66Q-61 64 -63 52Q-76 44 -74 32Q-83 23 -80 4Z';
+  function rice(base=ivory,line='#d8c29a') {
+    return group(path(mound,'#ddceaa'),1,3)+path(mound,base,'#d1bd94',1.3)
+      +flecks(103,74,'rice',line,1.9,n)+flecks(51,72,'rice','#ffffff',2.9,n+9);
+  }
+  function noodles(color,edge,w) {
+    const loop='M-63 4C-67 -46 2 -76 42 -41C83 -5 44 54 7 59C-44 64 -75 14 -36 -18C-1 -47 50 -24 46 11C42 45 -28 49 -29 2C-31 -26 18 -35 13 -7C8 21 -62 11 -58 -25C-54 -49 -30 -55 -10 -58';
+    return repeat(3,i=>group(pen(loop,edge,w+2.9)+pen(loop,color,w)+pen(loop,'#fff9ce',1.2),[0,5,-4][i],[3,-4,-4][i],i*114,[1.07,1,.9][i]));
+  }
+  const steak = path('M-34 -5L-29 -10Q-13 -8 -6 -13L15 -11L29 -7L34 3L29 8Q16 7 8 11L-13 9L-27 13L-35 6Z','#7d422c','#5c3827',1.8)
+    +path('M-33 -4L-29 -9Q-14 -7 -6 -11L15 -10L29 -6L31 1Q18 -1 11 4L-8 3L-27 7Z','#ba6a48')
+    +pen('M-24 -6L-28 0M-13 -7L-18 2M-1 -10L-6 -1M11 -8L5 1M23 -6L17 0','#783825',2.5)
+    +pen('M-25 7Q-14 3 -8 5M-17 -4L-20 -2M-2 5L6 6M6 -7L3 -3M21 3L26 2','#ecac7f',1.8);
+  const broccoli = path('M-8 -6Q-6 1 -2 5L-4 19Q0 22 5 19L5 8L14 -4L9 -8L3 1L1 -10Z','#b6c976','#476039',1.8)
+    +pen('M1 16L1 6L-4 0','#e8e8a0',2)
+    +path('M-14 3C-22 2 -22 -10 -15 -11Q-15 -20 -5 -18C-1 -25 11 -20 11 -15C20 -17 24 -5 17 -1Q17 7 7 5Q1 10 -5 4Q-9 8 -14 3Z','#497447','#315439',1.8)
+    +path('M-17 -4Q-18 -11 -12 -9Q-12 -16 -6 -15Q1 -21 6 -15Q11 -12 5 -9Q-3 -13 -4 -4Q-9 0 -12 -4Z','#87a74c')
+    +pen('M-14 -6Q-13 -9 -10 -8M-7 -12Q-4 -16 0 -13M6 -2Q8 -6 12 -5','#c8d770',2.6)
+    +pen('M-6 2Q-5 -5 2 -4M8 -12Q15 -13 15 -8','#365f37');
+  const shrimp = path('M-9 12Q-2 16 5 10Q11 5 7 -1Q5 -5 0 -3C-9 2 -18 -6 -12 -14C-6 -23 11 -21 18 -9C27 7 13 22 -2 20Q-8 19 -12 15L-19 16L-16 10L-18 5Q-12 6 -9 12Z','#e8875c','#984a31',1.8)
+    +path('M-9 -13Q0 -20 9 -13Q19 -6 17 4Q16 12 7 15Q15 6 10 -1Q6 -8 -2 -6Q-9 -6 -9 -13Z','#ffd8b5')
+    +pen('M-1 -18Q-5 -11 0 -5M9 -15Q3 -12 6 -5M17 -8Q12 -7 10 -2M19 3L12 2M15 12L10 8M6 17L4 13','#cb6242',2)
+    +pen('M-7 -13L-6 -14M1 -14L3 -15M9 -10L11 -9M14 -3L15 -1','#fff7de',2.3);
+  const tofu = path('M-16 -10L4 -15L16 -7L15 11L-6 16L-17 8Z','#dcc288','#957145',1.5)
+    +path('M-16 -10L4 -15L16 -7L-6 -1Z','#fffbe4','#ba965e',1.2)
+    +path('M-6 -1L16 -7L15 11L-6 16Z','#f9e8bc','#b59760',1.2)
+    +pen('M-2 5L-2 6M6 9L7 8M11 -2L11 -1M-8 -8L-7 -8','#ceb682',2.1);
+  const leaf = path('M-4 14C-16 10 -25 -1 -18 -9C-21 -19 -10 -27 0 -21C10 -26 20 -19 18 -8C25 -1 14 13 3 15Z','#558450','#335f43',1.7)
+    +path('M-14 -5Q-19 -19 -5 -18Q-1 -15 -4 4Z','#8dae55')
+    +pen('M0 18L0 2L-11 -8M0 1L9 -8M0 4L11 0M0 4L0 -14','#cfdb8a',2.3)
+    +path('M-4 3Q-3 10 -6 20Q1 24 7 20L3 6Z','#e7eab2','#7e994d',1.2);
+  const cap = path('M-17 -7C-13 -19 7 -19 16 -8C24 4 11 14 -1 13C-14 13 -22 3 -17 -7Z','#74503e','#523e31',1.8)
+    +path('M-16 -4Q-11 -16 5 -13Q15 -11 15 0Q-6 10 -16 -4Z','#996444')
+    +path('M-10 -10L0 -4L7 -10L3 -3L12 3L2 1L-3 8L-3 0L-12 2L-5 -3Z','#f8dfab')
+    +pen('M-12 -6Q-7 -13 -2 -12','#d19663',2.1);
+  const egg = path('M-17 -7Q-11 -14 -4 -8C3 -14 8 -9 8 -6Q19 -5 17 2Q19 11 9 10Q5 16 -3 9Q-11 13 -13 6Q-23 2 -17 -7Z','#f1b738','#c1882b',1.4)
+    +path('M-14 -5Q-10 -10 -3 -6Q4 -12 6 -3Q-4 -4 -6 4Q-16 8 -14 -5Z','#ffe68c')
+    +pen('M2 5Q8 -2 12 2M-10 -2L-6 -2','#fff5b2',2.6);
+  const tomato = path('M-23 -3Q-7 -14 21 -8C19 22 -13 24 -23 -3Z','#d95939','#9a4332',1.8)
+    +path('M-17 -2L-4 -6L-7 8Q-13 6 -17 -2M1 -6L15 -6Q10 6 2 8Z','#f79754')
+    +pen('M-12 0L-10 1M7 1L9 -1M1 11Q11 9 15 2','#ffe1a2',2.1);
+  function pepper(body,outline,light) {
+    return path('M-20 -10Q-15 -17 -8 -10Q-4 -2 12 -8Q22 -10 19 3L13 12Q9 7 0 9Q-16 15 -20 -10Z',body,outline,1.8)
+      +pen('M-15 -8Q-11 3 2 0L11 -2',light,2.8);
+  }
+  const red=pepper('#dc5740','#a14534','#ff9872'), bell=pepper('#649546','#396342','#bcd364');
+  const onion=pen('M-28 -8Q-6 25 28 -5','#a37578',9)+pen('M-28 -8Q-6 25 28 -5','#fbebd3',6);
+  function piece(body,edge,light) {
+    return path('M-19 -4Q-15 -14 -6 -15L12 -13Q23 -6 18 6L8 15Q-1 19 -16 9Z',body,edge,1.8)
+      +path('M-17 -5L-8 -13L12 -11L15 -5L4 3Q-6 6 -17 -5Z',light)
+      +pen('M-15 -4Q-3 8 6 4L16 -4M5 5L3 13',edge,1.15);
+  }
+  const rib=piece('#82472d','#5f3625','#b36a44')+pen('M-10 -8L3 -3M-3 -11L9 -7M-10 6L-2 9','#edaf74',2.3);
+  const carrot=piece('#e68137','#bc5a21','#ffa955'), daikon=piece('#e9c38f','#aa7541','#fff0c0');
+  const potato=piece('#e9a841','#ac642c','#ffe189')+pen('M-8 -6L-6 -6M-3 9L-2 10M8 -5L9 -6','#bd7531',2);
+  const chicken=path('M-19 -3L-15 -12L-7 -12Q-5 -19 7 -15L14 -10Q23 -7 16 7L5 15L-8 11Q-18 13 -19 2Z','#cd813d','#875126',1.7)
+    +path('M-16 -5Q-12 -14 -4 -12Q7 -15 11 -8Q16 -3 11 2Q7 8 -3 5Q-13 7 -16 -5Z','#f4bb69')
+    +pen('M-14 -6L-12 -9M-6 -5L-2 2M1 -12L8 -6M-9 7L-2 8M7 9L14 4','#944a2b',2.7)
+    +pen('M-13 -3L-10 2M3 3L8 1','#ffdc96',2.8);
+  const salmon=path('M-48 -16Q-32 -30 -6 -24L45 -15Q53 5 44 19Q26 25 -5 23Q-31 24 -47 14Q-53 -1 -48 -16Z','#c86038','#85442f',2)
+    +path('M-47 -15Q-32 -29 -7 -23L45 -15L41 10Q20 17 -9 14Q-34 15 -47 5Z','#f08b57','#b95b38',1.5)
+    +pen('M-29 -21Q-15 -6 -29 11M-13 -23Q1 -8 -10 13M2 -21Q16 -6 6 14M19 -18Q30 -5 23 12M34 -16Q43 -4 37 10','#ffe1b8',3.2)
+    +pen('M-43 -9L-37 -13M-17 -14L-15 -10M-5 3L-2 -2M13 -13L16 -8M30 0L30 4M-35 14L-23 17','#ad512c',2.2);
+  const lemon=path('M-24 -4L24 -4A24 24 0 0 1 -24 -4Z','#f4ce4c','#af892f',1.6)
+    +pen('M-19 -2A19 18 0 0 0 19 -2ZM0 -2L-14 9M0 -2L0 15M0 -2L14 9','#fff7c2',2.3);
+  const soup = oval(0,0,84,83,n===8?'#e6b769':'#c97549','#b68250',1.5)
+    +oval(0,2,80,79,n===8?'#f8d78e':'#e5995a')
+    +pen('M-72 9Q-74 -10 -65 -28M34 66Q54 55 63 41M-56 45L-49 51M-28 -67L-19 -70','#fff2c4',3)
+    +draw(oval(0,0,3,2,'none','#fff3b9',1.4),[-55,-37],[17,-70,0,.7],[16,-63],[56,26],[-19,65]);
+  let food='';
+  switch (n) {
+    case 1:
+      food=rice()+draw(broccoli,[-43,-32,-48,1.13],[-3,-52,-12,1.14],[-57,12,-114,1],[-26,-15,-34,1.04])
+        +draw(steak,[31,-28,35,.84],[21,-9,33,1.09],[10,11,30,1.15],[-6,30,24,1.07],[-24,44,16,.86])
+        +draw(oval(0,0,4,2.7,'#ffebb4','#ba8346'),[15,-11,27],[-17,24,39],[26,15,-30],[-4,38,-17]);
+      break;
+    case 2:
+      food=oval(0,0,78,78,'#d5673c')+noodles('#f5bd55','#a35329',4)
+        +draw(tomato,[-45,-17,52,.95],[35,-38,18],[18,49,-8],[-7,0,-41,.88])
+        +draw(shrimp,[-9,-45,-42,1.12],[49,5,62,1.18],[-37,31,187,1.1],[8,11,8,1.15]);
+      break;
+    case 3:
+      food=rice()+draw(leaf,[-45,-27,-58,1.05],[-9,-52,-17,1.15],[39,-31,51])
+        +draw(egg,[-44,20,-31],[6,39,24,1.24],[23,-6,35,1.1])
+        +draw(cap,[-23,-29,-24,1.02],[45,13,24,.9])
+        +draw(tofu,[15,-37,20],[-11,0,-9,1.08],[20,18,22],[-23,39,8]);
+      break;
+    case 4:
+      food=rice('#ffebaf','#d09d54')+flecks(21,65,'dot','#e98937',7)
+        +draw(egg,[-20,-36,38,.85],[38,-18,-37,.75],[-24,14,64,.95],[10,51,17,.74])
+        +draw(broccoli,[-52,-10,-67,.82],[19,-49,18,.86],[48,27,119,.8])
+        +draw(shrimp,[8,11,-26,1.08],[-16,-26,163],[-25,43,98],[48,-12,52,.93]);
+      break;
+    case 5:
+      food=rice()+path('M-80 -10C-72 -82 2 -91 50 -58Q65 -37 36 -21Q53 34 8 34Q-9 68 -45 62C-67 51 -84 25 -80 -10Z','#ae6638','#aa6435')
+        +pen('M-73 -10Q-72 -25 -62 -34M-37 -58L-30 -62M39 -55Q47 -50 45 -41M-62 16L-68 11M-35 56Q-41 53 -44 49M31 12Q30 20 24 22','#f2a660',2.7)
+        +draw(carrot,[-47,-35,24,.68],[-27,28,15,.75],[31,-9,34,.72])
+        +draw(daikon,[-14,-48,18],[8,12,35],[-50,27,8,.88])
+        +draw(rib,[23,-41,19,.94],[-51,-3,-16],[-13,-13,10,1.08],[-15,43,-19,.88]);
+      break;
+    case 6:
+      food=rice('#ebd2a1','#ad7749')+draw(red,[-52,5,40],[-13,-54,4],[43,-4,-62],[6,27,30])
+        +draw(chicken,[-39,-29,-30],[24,-37,24],[12,2,-5,1.08],[-23,9,23],[-29,42,-5,.92])
+        +draw(cap,[-4,-27,4],[30,31,-14,1.06],[-48,24,-26,.85]);
+      break;
+    case 7:
+      food=oval(0,0,79,78,'#b98046')+noodles('#ffe4ac','#a35f34',8)
+        +draw(leaf,[-40,-34,-41],[15,-51,22],[-49,24,-118,.82])
+        +draw(onion,[-19,-31,152],[32,9,-40],[-3,39,14])
+        +draw(steak,[32,-27,20,.76],[-11,-9,-33,.92],[17,13,-22,.9],[-10,38,16,.82])
+        +flecks(18,60,'dot','#57372a',2.7);
+      break;
+    case 8:
+      food=soup+flecks(52,73,'rice','#fff6c3',3)
+        +draw(leaf,[-44,-22,-47,.9],[7,-46,9,.91],[43,27,155,.89])
+        +draw(cap,[39,-27,47,.74],[-39,38,-27,.85])
+        +draw(tofu,[-21,-40,4,.9],[-34,10,-22],[9,44,22,.94],[17,-14,26])
+        +draw(shrimp,[46,2,23,.89],[-4,10,-37,1.08],[-21,42,98,.86]);
+      break;
+    case 9:
+      food=oval(0,0,74,72,'#efd399')+draw(onion,[-27,-34,60],[36,8,-35],[-18,44,8])
+        +draw(potato,[-48,-17,-17],[-20,-48,-24],[20,-48,29],[48,-19,48],[35,29,18],[-3,52,10],[-41,28,21])
+        +draw(bell,[-29,-20,32],[10,-43,0],[44,1,-54,1.05],[-42,12,36],[18,40,-46,.92])
+        +draw(steak,[12,-22,27,.93],[-10,1,24,1.1],[-6,24,-33,.9])
+        +flecks(14,64,'dot','#563925',2.8);
+      break;
+    case 10:
+      food=rice()+draw(broccoli,[-44,-30,-46,1.12],[-5,-52,-10,1.05],[-53,12,-95],[-22,-12,-38])
+        +group(salmon,12,10,32,1.09)+group(lemon,33,-32,214,.96);
+      break;
+    case 11:
+      food=soup+group(noodles('#e8bf85','#904c2d',4),0,0,-6,.94)
+        +draw(leaf,[43,-24,64,.92],[-43,28,223,.94])
+        +draw(tomato,[-23,-44,-161],[-51,-8,71,.91],[34,30,-41])
+        +draw(egg,[-19,-11,6,1.2],[5,34,29],[28,-2,-32,.95])
+        +draw(tofu,[10,-40,12],[-19,24,-12],[21,13,21]);
+      break;
+    case 12:
+      food=path(mound,'#dfaf74','#be8d4f')+flecks(172,74,'ring','#fff2bd',1.7)+flecks(56,71,'dot','#955736',2.3)
+        +draw(red,[-39,-23,29,.8],[18,-33,-40,.93],[41,14,30,.96],[-22,49,-18,.81],[-2,0,-15,.9],[27,-53,31,.57],[-58,-2,83,.5],[50,34,-60,.52])
+        +draw(cap,[-47,16,25,.76],[28,37,-29,.81],[41,-25,19,.72])
+        +flecks(23,68,'dot','#ffdd53',7)
+        +draw(shrimp,[-11,-47,-75,1.02],[32,-10,63,1.1],[-21,9,172,.92],[9,42,10]);
+  }
+  return `<svg class="fitDish" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(110 108)">${plate}${food}</g></svg>`;
+}
+
+;
+// The food notebook is separate from diary entries and from all AI context.
+let fitDay='',fitTab='plan',fitMetric='jin',fitSpan=28,fitMore=10,fitShopN=3,fitAddSnack=false;
+const fitChecked=new Set();
+const fitFuture=()=>fitDay>dayKey();
+const fitStamp=d=>d.slice(0,4)===dayKey().slice(0,4)?labelDay(d):d.slice(0,4)+' 年 '+labelDay(d);
+const fitText=(s,cls='fitNote')=>'<p class="'+cls+'">'+html(s)+'</p>';
+const fitHeading=(s,right='')=>'<div class="fitSub"><h3>'+html(s)+'</h3>'+right+'</div>';
+const fitLink=(a,t)=>button(a,html(t),'fitLink');
+const fitPanel=(title,body,back=null,extra='')=>showSheet(title,'<div class="fitDialog">'+body+'</div>',back,'fitWindow '+extra);
+const fitField=(name,id,val='',placeholder='',extra='')=>'<label class="field">'+html(name)+'<input id="'+id+'" autocomplete="off" value="'+html(val)+'" placeholder="'+html(placeholder)+'" '+extra+'></label>';
+const fitNumber=(k,name,val,hint='可不填')=>fitField(name,'ff-'+k,val??'',hint,'inputmode="'+(['jin','height','waist','fat','protein'].includes(k)?'decimal':'numeric')+'" maxlength="8"');
+const fitSelect=(id,name,options,v)=>'<label class="field">'+html(name)+'<select id="'+id+'">'+options.map(([key,value])=>'<option value="'+html(key)+'" '+(String(v??'')===String(key)?'selected':'')+'>'+html(value)+'</option>').join('')+'</select></label>';
+const fitRow=(...f)=>'<div class="fitPair">'+f.join('')+'</div>';
+const fitSmall=(action,txt,cls='')=>button(action,txt,'fitSmall '+cls);
+const fitChev=icon('right',15);
+const fitTodayLabel=d=>weekday(d);
+const fitNotice=()=>'<div class="fitError" role="alert" id="fitError" hidden></div>';
+const fitAction=(act,t)=>fitNotice()+button(act,t,'primary wide fitSave');
+const fitLocation=(t,d=fitDay)=>t+' · '+fitShort(d);
+function fitProblem(s,node){
+ const issue=$('fitError');
+ if(issue){issue.textContent=s;issue.hidden=false;if(node){node.setAttribute('aria-invalid','true');node.focus()}issue.scrollIntoView({block:'nearest'})}else tip(s);
+ return false
+}
+function fitGetNumbers(keys){
+ const v={};
+ for(const k of keys){
+  const f=$('ff-'+k),value=f.value.trim().replace(/。|，|,/g,'.');
+  f.removeAttribute('aria-invalid');if(!value)continue;
+  const [a,b]=fitRanges[k],whole=!['jin','height','waist','fat','protein'].includes(k);
+  if(!(whole?/^\d+$/:/^\d+(?:\.\d{1,2})?$/).test(value)||+value<a||+value>b)return fitProblem('请检查「'+f.closest('label').firstChild.textContent+'」，填写 '+a+' 到 '+b+' 之间的'+(whole?'整数':'数字')+'。',f);
+  v[k]=+value
+ }
+ return v
+}
+function fitEditor(title,body,back=null){
+ fitPanel(title,body,back,'fitEditor');
+ const box=sheet.querySelector('.fitDialog');
+ const snapshot=()=>JSON.stringify(Array.from(box.querySelectorAll('textarea,select,input'),x=>x.type==='checkbox'?x.checked:x.value));
+ const start=snapshot();
+ const hideAlternate=()=>{const link=box.querySelector('[data-do="fitPrefill"],[data-do="fitImport"]');if(link)link.hidden=snapshot()!==start};
+ box.addEventListener('input',hideAlternate);box.addEventListener('change',hideAlternate);
+ const leave=cb=>{
+  if(snapshot()===start){if(cb)cb();else hideSheet(true);return}
+  if($('fitGuard')){$('fitGuard').scrollIntoView({block:'nearest'});return}
+  const guard=document.createElement('section');guard.id='fitGuard';guard.className='fitGuard';
+  guard.innerHTML='<p>还没有保存这次修改。要放弃吗？</p><div class="two"><button type="button" class="soft">继续填写</button><button type="button" class="plain red">放弃修改</button></div>';
+  guard.querySelectorAll('button')[0].onclick=()=>guard.remove();
+  guard.querySelectorAll('button')[1].onclick=()=>{if(cb)cb();else hideSheet(true)};
+  box.prepend(guard);guard.scrollIntoView({block:'start'});guard.querySelector('button').focus({preventScroll:true})
+ };
+ if(back)sheetBack=()=>leave(back);
+ beforeClose=()=>{leave(null);return false}
+}
+function saveFoodEditor(){const b=sheet.querySelector('.fitSave');if(!b)return false;b.click();return true}
+function openFood(reset=false){
+ if(!fitDay||reset){fitDay=dayKey();fitTab='plan';fitMore=10}
+ view='food';renderFood()
+}
+function fitGo(d,tab=fitTab){
+ if(!fitDate(d)||fitWeek(d).some(day=>!fitDate(day))){tip('这个日期超出了可选范围');return}
+ fitDay=d;fitTab=tab;fitMore=10;renderFood()
+}
+async function fitWrite(change,note,after='render'){
+ if(!canWrite){tip('另一窗口已更新，请先备份并重新打开月牙。');return false}
+ const w=clone(db.well||freshWell());
+ change(w);validateWell(w);
+ const y=window.scrollY;
+ db.well=w;const saved=persist(true);
+ if(sheet.open)hideSheet(true);
+ if(typeof after==='function')after();
+ else if(view==='food'){renderFood();if(after==='render')window.scrollTo(0,y)}
+ else if(view==='settings')dataPage();
+ const ok=await saved;
+ if(ok)tip(note);else tip('尚未存到本机。请按页面提示重试或导出备份。',4800);
+ return ok
+}
+function fitPut(day,fn,msg,after){
+ if(day>dayKey()){tip('还没到这一天，可以先看安排');return}
+ return fitWrite(w=>{const d=w.days[day]||{};fn(d);if(Object.keys(d).length)w.days[day]=d;else delete w.days[day]},msg,after)
+}
+function fitReplace(day,slot,val,note){
+ return fitWrite(w=>{
+  const plan=w.plans[day]||{};
+  if(val)plan[slot]=val;else delete plan[slot];
+  if(Object.keys(plan).length)w.plans[day]=plan;else delete w.plans[day]
+ },note)
+}
+function fitTabs(){
+ return '<div class="fitTabs" role="group" aria-label="食谱与记录">'+[['plan','安排'],['log','记录'],['trend','趋势']].map(([key,n])=>'<button type="button" data-do="fitTab:'+key+'" aria-pressed="'+(fitTab===key)+'">'+n+'</button>').join('')+'</div>'
+}
+function fitWeekStrip(){
+ const week=fitWeek(fitDay);
+ return '<div class="fitCalendar"><div class="fitLine"><div class="fitMonth">'+button('fitPick',fitStamp(fitDay)+' '+fitTodayLabel(fitDay)+icon('down',14),'fitDate','选择日期')+'</div><div class="row">'+ib('fitPrev','back','上一周','',16)+button('fitNow','今天','fitJump')+ib('fitNext','right','下一周','',16)+'</div></div>'+
+ '<div class="fitDays">'+week.map((d,i)=>'<button type="button" data-do="fitDay:'+d+'" aria-pressed="'+(fitDay===d)+'" aria-label="'+fitStamp(d)+' '+weekday(d)+(db.well?.days[d]?' 已记':'')+'" class="'+(d===dayKey()?'isToday ':'')+(db.well?.days[d]?'hasFit':'')+'"><span>'+'一二三四五六日'[i]+'</span><b>'+Number(d.slice(-2))+'</b></button>').join('')+'</div></div>'
+}
+function renderFood(){
+ const heading='<div class="fitHeader"><h1>食谱与运动</h1>'+fitTabs()+'</div>';
+ const bar=topBar(button('fitPrefs',icon('settings',17)+'我的安排','fitLink'));
+ setRoot(bar+'<section class="fitPage">'+heading+(fitTab==='trend'?fitTrends():fitWeekStrip()+(fitTab==='log'?fitLogPage():fitMenu()))+
+ '<footer class="fitFoot">'+button('fitInfo',icon('info',15)+'使用说明与依据','smalllink')+button('fitData',icon('shield',15)+'本机数据','smalllink')+'</footer></section>','food')
+}
+function fitMealMeta(m){return [m.mins?m.mins+' 分钟':'',m.kcal!=null?'约 '+m.kcal+' 千卡':'',m.protein!=null?'蛋白质 '+m.protein+' 克':''].filter(Boolean).join(' · ')}
+function fitHero(){
+ const dinner=fitRecipe('dinner',fitDay),meal=fitLog(fitDay).meals?.dinner;
+ const mainItems=dinner.items.slice(0,3).map(x=>x[0]).join('、');
+ const info='<div class="fitHeroText"><div class="fitEyebrow">'+icon('clock',15)+'晚餐 · '+dinner.mins+' 分钟</div><h2>'+html(dinner.name)+'</h2>'+
+ '<p>约 '+dinner.kcal+' 千卡 · 蛋白质 '+dinner.protein+' 克</p><span>看做法 '+fitChev+'</span></div>';
+ return '<section class="fitHero">'+button('fitRecipe:dinner',info+fitDishArt(dinner),'fitHeroTop','看晚餐做法，'+dinner.name+'，'+mainItems)+
+ '<div class="fitHeroActions">'+button('fitChoose:dinner',icon('refresh',15)+'换一道','fitAlt')+
+ (fitFuture()?fitSmall('fitShop',icon('bag',16)+'准备食材','green'):fitSmall('fitMeal:dinner',(meal?icon('tick',16)+'修改晚餐':icon('add',16)+'记晚餐'),'green'))+'</div></section>'
+}
+function fitMealList(log){
+ const entry=fitLog(fitDay),meals=entry.meals||{};
+ return '<div class="fitFoodList">'+(log?fitSlots:['breakfast','lunch','snack']).map(k=>{
+  const recipe=fitRecipe(k,fitDay),m=meals[k],eaten=m&&!m.skip;
+  const name=log?m?m.skip?'没有吃':m.name:'未记录':recipe.name;
+  const desc=log?eaten?(m.kcal!=null?'约 '+m.kcal+' 千卡':'未填热量')+(m.protein!=null?' · 蛋白质 '+m.protein+' 克':''):m?.skip?'按实际情况记录':'':(k==='lunch'?'默认约 '+recipe.kcal+' 千卡，可修改':recipe.mins+' 分钟 · 约 '+recipe.kcal+' 千卡');
+  const title=log?(m?'修改':'记录')+fitNames[k]+'，'+name:'查看'+fitNames[k]+'安排，'+name;
+  const line='<span class="fitWhen">'+fitNames[k]+'</span><span class="fitFoodName"><b>'+html(name)+'</b>'+(desc?'<small>'+html(desc)+'</small>':'')+'</span>';
+  const badge=(!log&&m?'已记':(log&&m?'修改':'记录'));
+  return '<div class="fitRow">'+button((log&&!fitFuture()?'fitMeal:':'fitRecipe:')+k,line+(!log?icon('right',13):''),'fitMealTitle',title)+(!fitFuture()?button('fitMeal:'+k,badge,'fitMark'+(m?' isLogged':''),badge+' · '+fitNames[k]):'')+'</div>'
+ }).join('')+'</div>'
+}
+function fitMenu(){
+ const plan=fitPlan(fitDay),record=fitLog(fitDay),lesson=fitTrainingBook[plan.move];
+ const mode=fitPrefs().mode==='maintain';
+ const quick='<div class="fitQuick">'+button('fitTraining',icon('run',18)+'<b>'+html(lesson.name)+'</b><small>'+html(lesson.time)+'</small>'+fitChev,'fitShowMove','看今天的运动，'+lesson.name)+'</div>';
+ return '<div class="fitColumns"><div>'+fitHero()+quick+fitMealList(false)+
+ fitText(record.meals?.breakfast?.skip?'早上没吃，下一餐照常。如果现在饿了，可以看看今天的加餐。':'早上赶时间，可以把早餐带到公司再吃。加餐按饥饿和活动量选。')+
+ '<div class="fitActions">'+button('fitWeek',icon('calendar',16)+'一周菜单','fitTextBtn')+button('fitShop',icon('bag',17)+'买菜清单','fitTextBtn')+'</div></div>'+
+ '<div class="fitSide">'+fitHeading('运动安排',fitLink('fitMoveSelect','换一项'))+
+ button('fitTraining','<span class="fitMoveIcon">'+icon('run',23)+'</span><span><b>'+lesson.name+'</b><small>'+lesson.kind+' · '+lesson.time+'</small></span>'+fitChev,'fitTraining')+
+ fitText(lesson.aim)+
+ '<div class="fitControl">'+fitSmall('fitTraining','看动作')+(!fitFuture()?fitSmall('fitWorkout',record.activity||fitMinutes(record)||record.rest?'修改运动':'记运动','green'):'')+'</div>'+
+ '<div class="fitEase">'+(plan.move==='easy'||plan.move==='rest'?fitLink('fitResetMove','恢复原安排'):fitLink('fitEasy','经期或累了，换轻松版'))+ (plan.move==='rest'?'':fitLink('fitRest','休息'))+'</div>'+
+ '<div class="fitPageTools">'+item('fitTrainingWeek','calendar','一周怎么练','五天活动、一天拉伸、一天休息')+
+ (!fitFuture()?item('fitBody','plot','记录身体和感受',record.jin?'已记体重，点开可修改':'体重、腰围、体能与舞步稳定性'):'')+
+ item('fitCoach','heart',mode?'保持期怎么安排':'怎么判断有进步',mode?'维持饮食节奏，观察变化':'不只看体重，也看力量和精力')+'</div></div></div>'
+}
+function fitLogPage(){
+ if(fitFuture())return '<div class="fitBlank"><h3>这一天还没到</h3><p>可以先准备食材，等吃过或运动后再记。</p>'+fitSmall('fitTab:plan','看当天安排')+'</div>';
+ const d=fitLog(fitDay),meals=Object.values(d.meals||{}).filter(m=>!m.skip),cal=meals.filter(m=>m.kcal!==undefined),prot=meals.filter(m=>m.protein!==undefined);
+ const stats=cal.length?'已填热量的 '+cal.length+' 餐约 '+fitSum(cal.map(e=>e.kcal))+' 千卡。':'吃过再记，热量可以留空。';
+ const macro=prot.length?'有蛋白质数据的 '+prot.length+' 餐约 '+fitR(fitSum(prot.map(e=>e.protein)))+' 克。':'';
+ const moveLine=fitMoveKeys.map((k,i)=>d[k]?['爵士','其他有氧','力量','轻活动'][i]+' '+d[k]+' 分钟':'').filter(Boolean);
+ const body=[d.jin&&d.jin+' 斤',d.waist&&'腰围 '+d.waist+' 厘米',d.fat&&'体脂 '+d.fat+'%',d.feeling,d.stability&&'停拍'+d.stability].filter(Boolean).join(' · ');
+ const hasActivity=!!(d.rest||d.activity||fitMinutes(d)||d.steps!==undefined);
+ return '<div class="fitColumns"><div>'+fitHeading('吃过的餐食',fitLink('fitTab:plan','看当天食谱'))+fitMealList(true)+fitText(stats+macro+(meals.length?'仅统计已填的数值，不代表全天需要量。':''))+
+ (d.meals?.breakfast?.skip?fitText('早上没来得及吃，下一餐照常。饿了可以加份牛奶和香蕉。','fitHint'):'')+'</div><div class="fitSide">'+
+ fitHeading('身体与感受',fitLink('fitBody',body||d.notes?'修改':'记录'))+
+ (body?fitText(body,'fitLogged'):fitText('可以只记一项，也可以只写感受。'))+
+ (d.notes?fitText(d.notes,'fitMemo'):'')+
+ fitHeading('今天的活动',fitLink('fitWorkout',hasActivity?'修改':'记录'))+
+ (hasActivity?fitText([d.rest?'休息':d.activity,moveLine.join('，'),d.steps!==undefined?d.steps+' 步':''].filter(Boolean).join(' · '),'fitLogged'):fitText('没有训练也可以记录休息或散步。'))+
+ '<div class="fitControl">'+fitSmall('fitBody','记身体')+fitSmall('fitWorkout','记运动','green')+'</div>'+
+ (Object.keys(d).length?button('fitDelete','删除当天记录','plain wide red'):'')+'</div></div>'
+}
+const fitMeasures={jin:['体重','斤'],waist:['腰围','厘米'],fat:['体脂率','%']};
+function fitPlot(vals,n){
+ if(!vals.length)return '<div class="fitChartBlank">近 '+n+' 天还没记过'+fitMeasures[fitMetric][0]+'。想记的时候再写就好。</div>';
+ const numbers=vals.map(t=>t.value),min=Math.min(...numbers),max=Math.max(...numbers),mid=(max+min)/2;
+ const spread=Math.max(1,(max-min)*.7);
+ const axis=[mid+spread,mid,mid-spread];
+ const atY=v=>74-(v-mid)*51/spread,atX=i=>44+256*i/(n-1);
+ const guides=axis.map(v=>'<path d="M43 '+atY(v)+'H304" stroke="#ddd8cb" stroke-dasharray="2 5"/><text x="34" y="'+(atY(v)+4)+'" text-anchor="end">'+fitR(v)+'</text>').join('');
+ const path=vals.map((v,i)=>(i&&v.i===vals[i-1].i+1?'L':'M')+atX(v.i)+' '+atY(v.value)).join(' ');
+ const dots=vals.map((v,j)=>'<circle cx="'+atX(v.i)+'" cy="'+atY(v.value)+'" r="'+(j===vals.length-1?4:2.7)+'" fill="'+(j===vals.length-1?'#9a691b':'#456451')+'"><title>'+v.date+' · '+v.value+fitMeasures[fitMetric][1]+'</title></circle>').join('');
+ return '<svg class="fitChart" viewBox="0 0 310 157" role="img" aria-label="'+fitMeasures[fitMetric][0]+'趋势，'+vals.length+' 次测量，最低 '+min+'，最高 '+max+'">'+guides+'<path d="'+path+'" stroke="#557961" stroke-width="1.7" fill="none" stroke-linecap="round"/>'+dots+'<text x="43" y="151">'+fitShort(shift(dayKey(),1-n))+'</text><text x="303" y="151" text-anchor="end">今天</text></svg>'
+}
+function fitTrends(){
+ const today=dayKey(),windowDays=fitWindow(today,fitSpan);
+ const values=windowDays.map((e,i)=>({date:e.date,value:e[fitMetric],i})).filter(e=>e.value!==undefined);
+ const last=values[values.length-1],measure=fitMeasures[fitMetric],recent=fitWindowStats(today,7),before=fitWindowStats(shift(today,-7),7);
+ const compare=recent.weights.length>=2&&before.weights.length>=2?fitR(recent.mean-before.mean):null;
+ const msg=compare===null?'两段各有至少两次记录后显示差值。':compare===0?'两段均值一样。':'比前 7 天均值'+(compare>0?'高 ':'低 ')+Math.abs(compare)+' 斤。';
+ const stat=(s)=>s.weights.length?s.mean+' 斤（'+s.weights.length+' 次）':'暂无数据';
+ const all=Object.keys(db.well?.days||{}).filter(d=>d<=today).sort().reverse();
+ const choices=(list,current,act)=>'<div class="fitChips">'+list.map(([id,t])=>'<button type="button" aria-pressed="'+(String(id)===String(current))+'" data-do="'+act+':'+id+'">'+t+'</button>').join('')+'</div>';
+ const history=all.slice(0,fitMore).map(d=>{
+  const e=fitLog(d),pieces=[...Object.entries(fitMeasures).filter(([k])=>e[k]).map(([k,[name,u]])=>name+' '+e[k]+u),e.rest?'休息':fitMinutes(e)?'活动 '+fitMinutes(e)+' 分钟':'',e.steps!==undefined?e.steps+' 步':'',e.meals?'餐食记录 '+Object.keys(e.meals).length+' 项':'',e.stability,e.feeling].filter(Boolean);
+  return item('fitPast:'+d,'',fitStamp(d)+'　'+weekday(d),pieces.join(' · ')||'已写下感受')
+ }).join('');
+ return '<div class="fitColumns fitStats"><div>'+choices(Object.entries(fitMeasures).map(([k,v])=>[k,v[0]]),fitMetric,'fitMetric')+
+ '<div class="fitDataTitle">'+(last?'<b>'+last.value+' <small>'+measure[1]+'</small></b><span>'+fitShort(last.date)+' 最近一次</span>':'<span>'+measure[0]+' · '+measure[1]+'</span>')+'</div>'+
+ fitPlot(values,fitSpan)+choices([[7,'7 天'],[28,'28 天'],[90,'90 天']],fitSpan,'fitSpan')+
+ fitText('图上只连相邻两天的实测值。尽量在相近时间、相同条件下测量。')+
+ fitHeading('体重周平均')+fitText('近 7 天 '+stat(recent)+'，前 7 天 '+stat(before)+'。'+msg,'fitLogged')+
+ fitText('只计算有称重的日期。单日数值容易受水分和生理周期影响。')+
+ fitHeading('近 7 天的活动')+
+ fitText('近 7 天有 '+recent.active+' 天活动，合计 '+recent.minutes+' 分钟。力量 '+recent.strength+' 天，爵士 '+recent.dance+' 天。','fitLogged')+
+ fitText('含轻活动，按实际填写的分钟计算，不折算成运动消耗。')+
+ fitReference()+'</div><div class="fitSide">'+fitHeading('以往记录',fitLink('fitLogToday','记今天'))+
+ (history||fitText('身体、餐食或运动，记一项就能在这里回看。'))+(all.length>fitMore?button('fitMore','再看十天','plain wide'):'')+'</div></div>'
+}
+function fitReference(){
+ const r=db.well?.reference;
+ if(!r)return '';
+ return '<details class="fitRef"><summary>体脂秤参考 · '+html(r.when)+'</summary>'+
+ fitText([['bmi','BMI',''],['fat','体脂率','%'],['muscle','肌肉',' 斤'],['water','水分','%'],['bone','骨量',' 斤'],['protein','蛋白质占比','%'],['visceral','内脏脂肪等级',''],['bmr','基础代谢',' 千卡']].filter(([k])=>r[k]!=null).map(([k,n,u])=>n+' '+r[k]+u).join('，'))+fitText('这是一份单独的历史估计，未并入每日趋势。基础代谢未包含日常活动和消化消耗。')+fitLink('fitClearRef','移除这份参考')+'</details>'
+}
+function fitBodyForm(){
+ const d=fitLog(fitDay),h=fitPrefs().height;
+ const feeling=[['','先不填'],...['轻松','刚好','累了','不舒服'].map(t=>[t,t])];
+ const balance=[['','没试过或先不填'],...['要扶一下','能稳住','左右都稳'].map(t=>[t,t])];
+ fitEditor(fitLocation('身体与感受'),
+ fitRow(fitNumber('jin','体重（斤）',d.jin),fitNumber('waist','腰围（厘米）',d.waist))+
+ fitRow(fitNumber('fat','体脂率（%）',d.fat),fitSelect('fitFeeling','今天的体感',feeling,d.feeling))+
+ (h&&d.jin?fitText('上次保存的 BMI 约 '+fitBmi(d.jin,h).toFixed(1)+'。体脂秤仅作趋势参考。'):fitText('可只填一项。不同时段的体重会有波动，体脂秤读数仅供参考。'))+
+ fitSelect('fitBalance','爵士停拍时，重心稳不稳？',balance,d.stability)+
+ '<label class="field">随手记<textarea rows="3" maxlength="700" id="fitNotes" placeholder="今天的精力、食欲，或哪一段跳得更顺了…">'+html(d.notes)+'</textarea></label>'+
+ fitAction('fitSaveBody','保存记录'))
+}
+function fitBodySave(){
+ const q=fitGetNumbers(['jin','waist','fat']);if(!q)return;
+ if($('fitFeeling').value)q.feeling=$('fitFeeling').value;
+ if($('fitBalance').value)q.stability=$('fitBalance').value;
+ if($('fitNotes').value.trim())q.notes=$('fitNotes').value.trim();
+ const keys=['jin','waist','fat','feeling','stability','notes'];
+ if(!Object.keys(q).length&&!keys.some(k=>k in fitLog(fitDay)))return fitProblem('填一项就能记下今天。也可以直接关闭。');
+ return fitPut(fitDay,d=>{for(const k of keys)delete d[k];Object.assign(d,q)},'身体记录已存本机',()=>fitGo(fitDay,'log'))
+}
+function fitWorkoutForm(planned=false){
+ const day=fitLog(fitDay),p=fitTrainingBook[fitPlan(fitDay).move];
+ const old=!!(day.activity||day.rest||fitMinutes(day)||day.steps!==undefined);
+ const v=planned?{...p.fill,activity:p.name,steps:day.steps}:day;
+ fitEditor(fitLocation('运动记录'),
+ (!planned&&!old?fitText('计划是「'+p.name+'」。请按实际完成的时间填写，一段运动只计一次。')+fitLink('fitPrefill','先填入计划，再核对分钟'):fitText('同一天可记录不同活动。相同时间只计一次，热身和放松不用重复填。'))+
+ fitField('活动名称','fitActivity',v.activity||'','例如，跟音乐练了两组八拍','maxlength="70"')+
+ fitRow(fitNumber('dance','爵士（分钟）',v.dance),fitNumber('strength','力量（分钟）',v.strength))+
+ fitRow(fitNumber('aerobic','其他有氧（分钟）',v.aerobic),fitNumber('gentle','轻活动 / 拉伸（分钟）',v.gentle))+
+ fitNumber('steps','全天步数',v.steps)+
+ chec('fitRested','今天休息',!!v.rest,'休息日仍然可以记录步数')+fitAction('fitSaveMove','保存运动'))
+}
+function fitMoveSave(){
+ const v=fitGetNumbers([...fitMoveKeys,'steps']);if(!v)return;
+ const label=$('fitActivity').value.trim();
+ if(label)v.activity=label;
+ if($('fitRested').checked)v.rest=true;
+ if(v.rest&&fitMinutes(v))return fitProblem('休息和运动分钟只能选一种。保留步数没有关系。');
+ if(fitMinutes(v)>1440)return fitProblem('运动时间加起来超过了一天，请检查分钟数。');
+ for(const k of fitMoveKeys)if(!v[k])delete v[k];
+ const keys=[...fitMoveKeys,'steps','activity','rest'];
+ if(!Object.keys(v).length&&!keys.some(k=>k in fitLog(fitDay)))return fitProblem('填入实际活动、时间或步数，也可以选休息。');
+ return fitPut(fitDay,d=>{for(const k of keys)delete d[k];Object.assign(d,v)},'运动记录已存本机',()=>fitGo(fitDay,'log'))
+}
+function fitMealEditor(slot,recipeId=''){
+ const old=fitLog(fitDay).meals?.[slot],recipe=recipeId?fitRecipes[recipeId]:fitRecipe(slot,fitDay);
+ const val=recipeId||!old||old.skip?recipe:old;
+ const name=fitNames[slot];
+ fitEditor(fitLocation('记'+name),fitText((old&&!recipeId?'修改这顿的记录。':'按计划预填，请按实际情况修改。')+(slot==='lunch'?'食堂份量和油量有差异，热量只是估计。':'没有把握时，可以把营养数值留空。'))+
+ fitField('实际吃了什么','fitDishName',val.name,'菜名或食材','maxlength="100"')+
+ fitRow(fitNumber('kcal','约多少千卡',val.kcal),fitNumber('protein','蛋白质（克）',val.protein))+
+ fitText(slot==='lunch'?'可以补充食堂菜名，保留默认值或自行修改。':'可填写整餐或多次加餐的合计。换了菜名会清空原估值。')+
+ fitAction('fitSaveMeal:'+slot,'保存'+name)+
+ '<div class="fitFormFoot">'+(slot!=='snack'?fitLink('fitSkip:'+slot,'这顿没吃'):'')+
+ (old?button('fitUnlog:'+slot,'移除这条记录','plain red'):'')+'</div>');
+ const f=$('fitDishName');f.dataset.recipe=val.id||'';f.dataset.start=val.name;
+ f.addEventListener('input',()=>{if(slot!=='lunch'&&!f.dataset.changed&&f.value.trim()!==f.dataset.start){f.dataset.changed='1';f.dataset.recipe='';$('ff-kcal').value='';$('ff-protein').value=''}})
+}
+function fitSaveMeal(slot,skip=false){
+ const q=skip?{skip:true}:fitGetNumbers(['kcal','protein']);if(!q)return;
+ if(!skip){
+  const input=$('fitDishName');q.name=input.value.trim();if(!q.name)return fitProblem('先填一下实际吃了什么。',input);
+  if(input.dataset.recipe&&input.value.trim()===input.dataset.start)q.id=input.dataset.recipe;
+ }
+ return fitPut(fitDay,d=>{(d.meals??={})[slot]=q},fitNames[slot]+'已记录',()=>fitGo(fitDay,'log'))
+}
+function fitRemoveMeal(slot){
+ confirmBox('移除这顿的记录？','只移除'+fitShort(fitDay)+' 的'+fitNames[slot]+'实录，食谱安排会保留。','移除',()=>fitPut(fitDay,d=>{delete d.meals[slot];if(!Object.keys(d.meals).length)delete d.meals},'已移除',()=>fitGo(fitDay,'log')),()=>fitMealEditor(slot),true)
+}
+function fitRecipeSheet(slot,id='',source=''){
+ const meal=id?fitRecipes[id]:fitRecipe(slot,fitDay);
+ const proposed=id&&meal.id!==fitPlan(fitDay)[slot];
+ const back=source==='picker'?()=>fitChoose(slot):null;
+ const lunch=slot==='lunch';
+ const detail=lunch?
+  '<div class="fitCanteen"><i>蔬菜</i><i>主食</i><i>鱼肉蛋豆</i></div>'+
+  fitText('食堂可以先找两样蔬菜，约占餐盘一半。剩下一半分给米饭等主食和鱼、肉、蛋或豆腐。盘子大小和食欲不同，份量可调。')+
+  fitText('例如，米饭、清蒸鱼或豆干、青菜加菌菇。当天晚餐有牛肉时，午餐可以换鱼或豆腐。')+
+  fitText('这里的热量是可修改的占位值。没记录清楚的菜量和用油，无法从一个数字推算全天缺口。')+fitLink('fitPrefs','调整午餐默认值'):
+  '<div class="fitRecipeHeader"><p>'+fitMealMeta(meal)+'</p>'+(slot==='dinner'?fitDishArt(meal):'')+'</div>'+
+  fitHeading('一人份食材')+
+  '<div class="fitIngredients">'+meal.items.map(([food,n,u,hint])=>'<div><span>'+html(food)+'<small>'+html(hint)+'</small></span><b>'+n+' '+html(u)+'</b></div>').join('')+'</div>'+
+  fitHeading('怎么做')+'<ol class="fitMethod">'+meal.steps.map(txt=>'<li>'+html(txt)+'</li>').join('')+'</ol>'+
+  fitText(meal.swap,'fitHint')+
+  (meal.id==='d05'?fitText('这份按修去明显外脂的牛肋条估算。带肥肋条的能量可能明显更高，有包装标签时优先按实际标签估。'):'')+
+  (slot==='breakfast'?fitText('前一晚能备好就先备好。早上不想吃完，可以分两次在上午吃，易腐食物要保冷。'):'')+
+  fitText('按列出的份量和状态估算，解冻、煮饭等提前准备时间另计。换食材后请按实际情况修改记录。');
+ fitPanel(lunch?'食堂午餐 · 约 '+meal.kcal+' 千卡':meal.name,
+  (lunch?'':('<div class="fitRecipeKicker">'+fitNames[slot]+'　'+html(fitStamp(fitDay))+'</div>'))+detail+
+  '<div class="fitBottom">'+(proposed?button('fitSwap:'+slot+':'+id,'换成这一道','primary wide'):
+  (!fitFuture()?button('fitMeal:'+slot,'记这顿'+fitNames[slot],'primary wide'):'')+
+  (!lunch?button('fitChoose:'+slot,'再挑一道','soft wide'):''))+'</div>',back,'fitCook')
+}
+function fitChoose(slot,tag='全部'){
+ const list=mealBook.filter(r=>r.slot===slot);
+ const index=fitPlan(fitDay)[slot];
+ const topics=slot==='dinner'?['板腱','虾仁','牛肋条','西兰花','豆腐','鸡蛋','鸡肉','三文鱼']:slot==='breakfast'?['免开火','鸡蛋','牛奶','酸奶','燕麦']:['牛奶','酸奶','鸡蛋','豆浆'];
+ const filter='<div class="fitChips fitFilters">'+['全部',...topics].map(t=>'<button type="button" aria-pressed="'+(tag===t)+'" data-do="fitFilter:'+slot+':'+t+'">'+t+'</button>').join('')+'</div>';
+ fitPanel('选一道'+fitNames[slot],fitText('先看做法，再决定要不要换。已经记下的那顿会保留。')+filter+
+  list.filter(r=>tag==='全部'||r.tags.includes(tag)).map(r=>item('fitView:'+slot+':'+r.id,'',(r.id===index?'已选 · ':'')+r.name,fitMealMeta(r))).join('')+
+  (db.well?.plans[fitDay]?.[slot]?button('fitDefault:'+slot,'用回推荐菜单','plain wide'):''))
+}
+function fitWeekSheet(training=false){
+ const days=fitWeek(fitDay);
+ const text=training?'点一天可查看当天动作。周末可换成拳击课、骑行或休息。':'午餐默认食堂约 '+fitPrefs().lunch+' 千卡，可按实际情况改。点一天去看做法。';
+ fitPanel(training?'一周怎么练':'一周菜单',
+  fitText(fitStamp(days[0])+' 至 '+fitStamp(days[6]))+fitText(text)+
+  '<div class="fitWeekList">'+days.map(d=>{
+   const p=fitPlan(d),r=fitTrainingBook[p.move];
+   const title=training?r.name:fitRecipes[p.dinner].name,sub=training?r.kind+' · '+r.time:'早 · '+fitRecipes[p.breakfast].name;
+   return button((training?'fitLookMove:':'fitDay:')+d,'<span>'+('周'+'一二三四五六日'[fitDayIndex(d)])+'<small>'+fitShort(d)+'</small></span><span><b>'+(!training?'晚 · ':'')+html(title)+'</b><small>'+html(sub)+'</small></span>'+fitChev,d===fitDay?'selected':'')
+  }).join('')+'</div>'+
+  (training?fitText('先适应节奏，没练完的不用补。力量日留有间隔；爵士和骑行按体感调速度。久坐间隙可以起身走一走。')+fitLink('fitPrefs','调整每周安排'):button('fitShop','准备买菜清单','primary wide')),null,'fitWeekSheet')
+}
+function fitBasket(days,allowSnack){
+ const bag=new Map();
+ for(const date of days){
+  const plan=fitPlan(date);
+  for(const slot of (allowSnack?['breakfast','dinner','snack']:['breakfast','dinner'])){
+   for(const [food,n,unit,note] of fitRecipes[plan[slot]].items){
+    const key=JSON.stringify([food,unit,note]),v=bag.get(key)||{key,food,unit,note,n:0};v.n=fitR(v.n+n);bag.set(key,v)
+   }
+  }
+ }
+ return [...bag.values()]
+}
+function fitShopping(){
+ const days=Array.from({length:fitShopN},(_,i)=>shift(fitDay,i)),items=fitBasket(days,fitAddSnack);
+ const token=fitDay+'-'+fitShopN+'-'+Number(fitAddSnack);
+ const what=fitShopN===1?'当天':fitShopN+' 天';
+ fitPanel('买菜清单',
+  '<div class="fitChips">'+[1,3,7].map(n=>'<button type="button" data-do="fitShopN:'+n+'" aria-pressed="'+(fitShopN===n)+'">'+n+' 天</button>').join('')+'</div>'+
+  fitText(fitStamp(days[0])+(days.length>1?' 至 '+fitStamp(days[days.length-1]):'')+'，一人份'+what+'早餐和晚餐。不含食堂午餐。')+
+  chec('fitInclude','也准备加餐',fitAddSnack)+
+  fitText('按食谱净重合并，生熟或规格不同的食材分列。买菜时留意去皮、去壳和解冻损耗。勾选只在本次打开期间保留。')+
+  '<div class="fitBasket">'+items.map((v,i)=>'<label><input type="checkbox" id="fitShopItem'+i+'" data-basket="'+html(token+v.key+'-'+v.n)+'" '+(fitChecked.has(token+v.key+'-'+v.n)?'checked':'')+'><span>'+html(v.food)+'<small>'+html(v.note)+'</small></span><b>'+v.n+' '+html(v.unit)+'</b></label>').join('')+'</div>'+
+  fitText('蔬菜不必跑远找。买不到西兰花可换鲜菜花或小青菜，白萝卜也可用冬瓜替换，按需调整炖煮时间。')+
+  button('fitShopReset','清除本页勾选','plain wide'));
+ const box=sheet.querySelector('.fitBasket');
+ box.addEventListener('change',e=>{const el=e.target;if(el.checked)fitChecked.add(el.dataset.basket);else fitChecked.delete(el.dataset.basket)});
+ $('fitInclude').onchange=e=>{fitAddSnack=e.target.checked;fitShopping()}
+}
+function fitTrainingSheet(day=fitDay,key='',origin=''){
+ const planned=fitPlan(day).move,id=key||planned,t=fitTrainingBook[id],coach=fitCoaching(id);
+ const optional=id!==planned,week=origin==='week';
+ const footer=optional?button('fitChangeMove:'+id,'换成这项安排','primary wide'):
+  (week?button('fitDay:'+day,'打开这天','primary wide'):(!fitFuture()?button('fitWorkout','记录实际运动','primary wide'):'')+button('fitMoveSelect','更换训练','soft wide'));
+ fitPanel(t.name,fitText(fitStamp(day)+'　'+t.kind+' · '+t.time)+fitText(t.aim,'fitHint')+fitText(t.tools)+
+  (coach?fitText(coach,'fitLogged'):'')+
+  '<ol class="fitMethod">'+t.blocks.map(([a,b])=>'<li><b>'+html(a)+'</b>'+fitText(b)+'</li>').join('')+'</ol>'+
+  (id==='rest'?'':fitText('可以提前结束。若出现疼痛、头晕、胸闷等不适请停止，症状明显或持续时及时就医。'))+
+  '<div class="fitBottom">'+footer+'</div>',week?()=>fitWeekSheet(true):origin==='options'?fitMoveOptions:null)
+}
+function fitMoveOptions(){
+ fitPanel('换一项运动',fitText('只改当天计划，不改变你已经记下的运动。')+
+ fitTraining.map(k=>{const m=fitTrainingBook[k];return item('fitSeeMove:'+k,'',(fitPlan(fitDay).move===k?'已选 · ':'')+m.name,m.kind+' · '+m.time)}).join('')+
+ (db.well?.plans[fitDay]?.move?button('fitResetMove','恢复原安排','plain wide'):''))
+}
+function fitPrefScreen(){
+ const p=fitPrefs();
+ fitEditor('我的安排',
+  (!db.well?.prefs?button('fitImport',icon('download',16)+'从文件导入我的安排','fitLink fitImportLink'):'')+
+  fitHeading('吃饭')+
+  fitNumber('lunch','午餐默认热量（千卡）',p.lunch)+chec('ff-quick','早上赶时间',p.quick,'优先推荐能带走或前晚备好的早餐')+
+  fitText('常备的食材会优先出现在晚餐里，仍会穿插其他搭配。过敏或有忌口时，请核对完整配料。')+
+  '<div class="fitFav">'+fitStock.map(t=>'<label><input type="checkbox" name="fitFavorite" value="'+t+'" '+(p.favorites.includes(t)?'checked':'')+'><span>'+t+'</span></label>').join('')+'</div>'+
+  fitHeading('每周训练')+
+  fitSelect('ff-schedule','训练偏好',[['jazz','居家爵士与力量'],['walk','步行与力量']],p.schedule)+
+  fitSelect('ff-weekend','周末训练日',[['sat','周六练，周日休息'],['sun','周日练，周六休息']],p.weekend)+
+  fitSelect('ff-boxing','每月有几节拳击课？',Array.from({length:6},(_,i)=>[i,i===0?'先不安排':i+' 节，排在月初的周末']),p.boxing)+
+  fitText('按所选训练日在每月从前往后排。没有课的周末改为骑行或步行。每一天都能单独换。')+
+  fitHeading('我想关注')+
+  fitSelect('ff-mode','当前阶段',[['habit','建立习惯，提升力量和稳定性'],['maintain','保持期，稳定饮食与运动']],p.mode)+
+  fitNumber('height','身高（厘米，供成人 BMI 参考）',p.height)+
+  fitText('修改安排只影响推荐，手动选过的菜单、运动和实际记录会保留。身体数据留在本机，不会加入日记的 AI 分析。')+
+  fitAction('fitSavePrefs','保存我的安排'))
+}
+function fitSavePrefScreen(){
+ const values=fitGetNumbers(['lunch','height']);if(!values)return;
+ if(!values.lunch)return fitProblem('请填写午餐的默认估计。',$('ff-lunch'));
+ const prefs={...fitDefaults(),...values,quick:$('ff-quick').checked,favorites:Array.from(sheet.querySelectorAll('[name="fitFavorite"]:checked'),x=>x.value),schedule:$('ff-schedule').value,weekend:$('ff-weekend').value,boxing:Number($('ff-boxing').value),mode:$('ff-mode').value};
+ return fitWrite(w=>{w.prefs=prefs},'安排已更新')
+}
+function fitCoachScreen(){
+ const p=fitPrefs(),last=Object.keys(db.well?.days||{}).filter(k=>k<=dayKey()&&fitLog(k).jin).sort().pop();
+ let text='';
+ if(last&&p.height){
+  const j=fitLog(last).jin,bmi=fitBmi(j,p.height);
+  const msg=bmi<18.5?'体重偏低，先不要继续减重。建议和医生或注册营养师讨论营养与活动量。':bmi<24?'在中国一般成人的正常范围。可优先关注力量、腰围、体能和月经是否规律，避免快速减重。':'BMI 只作初筛，是否需要减重还要结合腰围、健康状况及专业评估。';
+  text=fitText(fitStamp(last)+'，'+j+' 斤，身高 '+p.height+' 厘米，BMI 约 '+bmi.toFixed(1)+'。'+msg,'fitHint')
+ }else text=fitText('可以先看走路有没有更轻松、停拍有没有更稳，不必等体重发生变化。','fitHint');
+ const maintain=p.mode==='maintain';
+ fitPanel(maintain?'保持期怎么安排':'怎么判断有进步',text+
+ fitHeading(maintain?'保持能长期重复的节奏':'先观察两到四周')+
+ fitText(maintain?'保留熟悉的三餐和每周两次力量练习。适当安排喜欢吃的东西，偶尔聚餐不补练、不漏餐。看几周的趋势和身体感受，再决定要不要微调。':'每周挑同一段八拍，比较左右换重心、定住时能否自然呼吸。力量动作先做顺，再加一两次或换稍紧的带。一次只加一项。')+
+ fitHeading('让身体有力气')+
+ fitText('主食、蔬菜、蛋白质食物都留着。训练日饿了可以加一份奶和水果、豆浆和红薯，主餐份量也可增加。持续疲乏、头晕、月经变化或恢复变差时，请停止限制进食并咨询专业人员。')+
+ fitHeading('体态和外形')+
+ fitText('不靠局部运动指定哪里减脂。肩背、髋和核心训练用于动作控制，侧睡或腿的外观不足以判断肌肉失衡。若疼痛或活动受限，可请康复专业人员面评。')+
+ fitHeading('活动量循序渐进')+fitText('一般成人可逐步向每周 150–300 分钟中等强度有氧、至少 2 天力量训练靠近。开始时按体感缩短，轻拉伸不等于中等强度有氧。日常走路也可以算，久坐间隙起来走一走。')+button('fitPrefs','调整我的安排','soft wide'))
+}
+function fitInfoPanel(){
+ fitPanel('使用说明与依据',
+ fitHeading('按自己吃得下的量调整')+
+ fitText('菜单是一人份搭配示例，供一般健康成人参考。计划和实际吃过的分开保存。热量按列出的净重和烹调油估算，蛋白质取整；食堂默认值是占位估计。没有设每日上限，也不从运动量扣除热量。')+
+ fitText('核对过敏原和包装标签。生熟分开、肉虾蛋需充分煮熟，冻菜按包装处理，易腐食物保冷携带。')+
+ fitHeading('看长期变化')+
+ fitText('成人 BMI 用体重千克数除以身高米数的平方。一般成人 18.5 至不足 24 属于正常范围。家用体脂秤只作参考，基础代谢不等于全天所需能量。未成年人、孕哺期、疾病或有进食方面困扰者，请让专业人员帮助调整。')+
+ fitHeading('安排与实录')+
+ fitText('推荐每周轮换，换菜或换运动仅保存所选日期的安排。点记录后按实际份量和分钟核对，再保存。昨天也能补记，未来可以先计划。记录留在本机备份中，不写进日记或 AI 请求。')+
+ fitHeading('主要参考')+
+ fitText('国家卫生健康委《体重管理指导原则（2024 年版）》、中国营养学会《中国居民膳食指南（2022）》、世界卫生组织身体活动指南。食材估算参考 USDA FoodData Central 与日本食品标准成分表。动作参考 NHS 居家力量与平衡练习及 Mayo Clinic 核心练习。')+
+ fitLink('fitCoach','怎样练得更稳'))
+}
+function fitDataSheet(){
+ const w=db.well;
+ fitPanel('食谱与身体记录',fitText(fitCountText(),'fitHint')+fitText('这些记录只留在当前日记库，包含在可读的月牙备份里。不会用于 AI 推荐，也不会出现在日记搜索中。请勿把个人资料或备份转发给朋友。')+
+ item('fitImport','download','导入我的安排或备份','核对内容后再合并，已有资料优先')+
+ item('dataPage','shield','本机数据与备份','导出完整的月牙备份')+
+ (w?.reference?fitReference():'')+
+ (w&&(Object.keys(w.days).length||Object.keys(w.plans).length||w.reference||w.prefs)?button('fitErase','清空食谱与身体记录','plain wide red'):''))
+}
+function fitPickDate(){
+ fitPanel('跳转日期','<label class="field">日期<input type="date" id="fitDatePick" min="1900-01-01" max="9998-12-24" value="'+fitDay+'"></label>'+button('fitDayOK','打开这一天','primary wide'))
+}
+async function handleFood(a,x,z,el){
+ switch(a){
+ case 'food':return openFood();
+ case 'fitTab':fitTab=x;fitMore=10;return renderFood();
+ case 'fitDay':return fitGo(x,sheet.open?'plan':fitTab);
+ case 'fitPast':return fitGo(x,'log');
+ case 'fitNow':return fitGo(dayKey());
+ case 'fitLogToday':return fitGo(dayKey(),'log');
+ case 'fitPrev':case 'fitNext':return fitGo(shift(fitDay,a==='fitPrev'?-7:7));
+ case 'fitPick':return fitPickDate();
+ case 'fitDayOK':return fitGo($('fitDatePick').value);
+ case 'fitMetric':fitMetric=x;return renderFood();
+ case 'fitSpan':fitSpan=+x;return renderFood();
+ case 'fitMore':{let y=window.scrollY;fitMore+=10;renderFood();window.scrollTo(0,y);return}
+ case 'fitRecipe':return fitRecipeSheet(x);
+ case 'fitChoose':case 'fitFilter':return fitChoose(x,z);
+ case 'fitView':return fitRecipeSheet(x,z,'picker');
+ case 'fitSwap':case 'fitDefault':return fitReplace(fitDay,x,z,'菜单已更新，实际饮食记录不变');
+ case 'fitWeek':return fitWeekSheet();
+ case 'fitTrainingWeek':return fitWeekSheet(true);
+ case 'fitShop':return fitShopping();
+ case 'fitShopN':fitShopN=+x;return fitShopping();
+ case 'fitShopReset':sheet.querySelectorAll('[data-basket]').forEach(n=>fitChecked.delete(n.dataset.basket));return fitShopping();
+ case 'fitMeal':if(!fitFuture())return fitMealEditor(x);return;
+ case 'fitSaveMeal':return fitSaveMeal(x);
+ case 'fitSkip':if(fitLog(fitDay).meals?.[x]&&!fitLog(fitDay).meals[x].skip)return confirmBox('把这顿改为没吃？','之前记录的餐食和估值将移除。','确认',()=>fitSaveMeal(x,true),()=>fitMealEditor(x));return fitSaveMeal(x,true);
+ case 'fitUnlog':return fitRemoveMeal(x);
+ case 'fitWorkout':if(!fitFuture())return fitWorkoutForm();return;
+ case 'fitPrefill':return fitWorkoutForm(true);
+ case 'fitSaveMove':return fitMoveSave();
+ case 'fitBody':if(!fitFuture())return fitBodyForm();return;
+ case 'fitSaveBody':return fitBodySave();
+ case 'fitPrefs':return fitPrefScreen();
+ case 'fitSavePrefs':return fitSavePrefScreen();
+ case 'fitTraining':return fitTrainingSheet();
+ case 'fitMoveSelect':return fitMoveOptions();
+ case 'fitLookMove':return fitTrainingSheet(x,'','week');
+ case 'fitSeeMove':return fitTrainingSheet(fitDay,x,'options');
+ case 'fitChangeMove':return fitReplace(fitDay,'move',x,'已调整这一天的运动');
+ case 'fitEasy':return fitReplace(fitDay,'move','easy','今天按体感来，也可以休息');
+ case 'fitRest':return fitReplace(fitDay,'move','rest','已改成休息，不用补练');
+ case 'fitResetMove':return fitReplace(fitDay,'move',null,'已恢复这一天的原安排');
+ case 'fitCoach':return fitCoachScreen();
+ case 'fitInfo':return fitInfoPanel();
+ case 'fitData':return fitDataSheet();
+ case 'fitImport':return importData();
+ case 'fitClearRef':return confirmBox('移除体脂秤参考？','每日身体记录和日记会保留。','移除',()=>fitWrite(w=>{delete w.reference},'已移除参考资料'),fitDataSheet,true);
+ case 'fitDelete':return confirmBox('删除这天的实录？','将删除 '+fitStamp(fitDay)+' 的餐食、活动和身体记录。日记和计划会保留。此操作无法撤销。','删除',()=>fitWrite(w=>{delete w.days[fitDay]},'已删除当天记录'),null,true);
+ case 'fitErase':return confirmBox('清空全部食谱与身体记录？','将删除所有日期的饮食、运动、身体数据、个人食谱设置与自选安排。日记、模板和照片会保留。无法撤销，请事先备份。','确认清空',async()=>{
+   if(!canWrite){tip('请先备份并重新打开。');return}
+   delete db.well;fitChecked.clear();hideSheet(true);const ok=await persist(true);
+   if(view==='food')openFood(true);else dataPage();if(ok)tip('已清空，日记未变动')
+  },fitDataSheet,true);
+ }
+}
+
+;
 let draftT,sourceT,makePrimary=false,wasPrimary=false,scrollTpl=0;
 const tplDetails={body:'这里是写日记的地方，也能配图。',quote:'一句跟随当下心情的自我鼓励。',task:'一件几分钟能做完的小事。',question:'睡前回想一下这一天，可以换问题。',ask:'每次打开都能回答的固定问题。',text:'不需要填写的固定段落。',todo:'一项可以随手勾选的事。',time:'开这一页时的时间。',line:'用一条细线分开上下文字。',weather:'手动选择天气，不需要定位。',ai:'写下给 AI 的要求，使用时再确认发送。'};
 const tplHints={body:'随手记',text:'写一段想每天读到的文字',todo:'比如，睡前放下手机',ask:'比如，今天哪件事让我有点意外？',ai:'比如，问一个关于最近兴趣的小问题'};
@@ -1464,7 +2951,7 @@ function settingsPage(){
  item('preferences','heart','我的偏好',db.prefs.likes.length?db.prefs.likes.join('、'):'选择感兴趣的事，或粘贴个人画像')+
  item('aiSettings','star','连接个人 AI',aiStatus())+
  item('dataPage','shield','本机数据与备份',live().length+' 篇日记　·　'+systemName)+'</div>'+
- '<div class="signature">'+logo+'<span>月牙　1.1</span></div></div>','settings')
+ '<div class="signature">'+logo+'<span>月牙　1.2</span></div></div>','settings')
 }
 function prefChoices(key){
  return '<div id="'+key+'" class="chips">'+YueRecs.topics.map(t=>button('pref:'+key+':'+t,t,'chip'+(chosenPrefs[key].includes(t)?' active':''))).join('')+'</div>'
@@ -1513,8 +3000,8 @@ function dataPage(){
  const capacity=native?.maxBytes?' / '+prettySize(native.maxBytes):'';
  const medium=native?.platform==='ios'?'仅保存在本机 Scriptable 的本地目录中。删除 Scriptable 或抹掉设备可能丢失日记。':native?.platform==='android'?'内容保存在本机应用目录。卸载、清除应用数据前请先备份。':native?'内容只保存在这台 Mac 的应用数据目录。更换设备前请先导出。':'日记只存于当前浏览器或主屏幕应用，两者的记录可能分开。清除网站数据、删除应用或设备空间不足都可能丢失记录。请定期导出备份。';
  showSheet('本机数据与备份','<div class="counter"><b>'+count+'</b> 篇日记　·　'+prettySize(volume)+capacity+'</div><p class="explain">'+medium+'</p>'+
- '<p class="minor">备份是可读的 JSON 文件，含照片、回收站、偏好和模板。请放在自己信任的本地位置。密钥及 AI 连接不会导出。</p>'+
- item('export','download','导出月牙备份')+item('import','restore','从月牙备份恢复','合并新记录，已存在的记录以本机为准')+item('archives','archive','回收站',num+' 篇')+
+ '<p class="minor">备份是可读的 JSON 文件，含照片、回收站、偏好、模板及食谱与身体记录。请勿转发给他人。请放在自己信任的本地位置。密钥及 AI 连接不会导出。</p>'+
+ item('export','download','导出月牙备份')+item('import','restore','从月牙备份恢复','合并新记录，已存在的记录以本机为准')+item('archives','archive','回收站',num+' 篇')+item('fitData','bowl','管理食谱和身体记录',fitCountText())+
  '<h4>隐私约定</h4><p class="minor">日记默认留在本机。设备的系统备份可能包含应用数据。只有明确确认 AI 请求时，预览中的内容才会发给所选服务。相片永不随请求发送。私密日记在回看里隐藏摘要，始终排除在日记分析之外。它不会额外加锁，请妥善保管设备。</p>')
 }
 function remindSheet(){
@@ -1791,6 +3278,7 @@ function updateLiveTips(force=false){
  if(exists(cur))persist();else if(cur.waitingIdeas)cacheIdeas(cur)
 }
 async function runAction(a,x,z,el){
+ if(a==='food'||a.startsWith('fit'))return handleFood(a,x,z,el);
  switch(a){
  case 'sheet-back':if(sheetBack)sheetBack();else hideSheet();break;
  case 'close':hideSheet();break;
@@ -1901,7 +3389,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('focusout',e=>{if(e.target.dataset?.write){lastFocus=e.target.dataset.write;flush()}});
 document.addEventListener('keydown',e=>{
- if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if($('tplName'))saveT();else if(db)flush().then(ok=>{if(ok)tip(cur&&exists(cur)?'已存本机':'没有需要保存的修改')})}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(saveFoodEditor())return;if($('tplName'))saveT();else if(db)flush().then(ok=>{if(ok)tip(cur&&exists(cur)?'已存本机':'没有需要保存的修改')})}
 });
 let winW=window.innerWidth;
 window.addEventListener('resize',()=>{if(window.innerWidth!==winW){winW=window.innerWidth;resizeAll()}});
@@ -1957,6 +3445,7 @@ function deskRail(){
  deskBtn('sidebar','sidebar','收起侧栏','railFold',19)+'</div>'+
  '<label class="deskSearch">'+icon('search',16)+'<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="搜索日记" aria-label="搜索日记" value="'+html(searchTerm)+'"><kbd>'+(deskNative||/Mac/.test(navigator.platform)?'⌘ F':'Ctrl F')+'</kbd></label>'+
  '<div class="railScroll"><div id="monthcal"></div><div class="tabLine" id="deskTabs"></div><div id="records"></div></div>'+
+ '<div class="fitRail">'+button('food',icon('bowl',18)+'食谱与运动'+icon('right',13),'fitRailLink'+(view==='food'?' selected':''))+'</div>'+
  '<div class="railFoot">'+button('settings',icon('settings',17)+'设置','railLink','设置与模板')+
  (deskNative||deskInstall.url?button('mobile',icon('phone',16)+'手机版','railLink','获取手机版'):'')+
  deskBtn('archives','archive','回收站','',17)+'</div></aside>'+
@@ -1964,7 +3453,7 @@ function deskRail(){
 }
 function deskBar(nav){
  const show=deskBtn('sidebar','sidebar','显示侧栏','openRail',20);
- if(nav==='settings')return '<div class="deskBar"><div class="row">'+show+button('deskBack',icon('back',15)+'返回日记','tool backToPage')+'</div></div>';
+ if(nav==='settings'||nav==='food')return '<div class="deskBar"><div class="row">'+show+button('deskBack',icon('back',15)+'返回日记','tool backToPage')+'</div>'+(nav==='food'?button('fitPrefs',icon('settings',17)+'我的安排','fitLink'):'')+'</div>';
  const prev=cur.day>'1000-01-01'?deskBtn('deskPrev','back','前一天','',16):'';
  const next=cur.day<dayKey()?deskBtn('deskNext','right','后一天','',16):'<button class="ib tool" disabled aria-label="后一天">'+icon('right',16)+'</button>';
  return '<div class="deskBar" role="toolbar" aria-label="日记工具栏"><div class="row">'+show+
@@ -2115,6 +3604,7 @@ async function deskExport(kind){
 async function deskCommand(k){
  if(!deskActive||!db||!$('writingPane'))return;
  if(k==='save'){
+  if(saveFoodEditor())return;
   if($('tplName'))await saveT();
   else if(await flush())tip(cur&&exists(cur)?'已存本机':'没有需要保存的修改');
   return
@@ -2151,6 +3641,7 @@ runAction=async function(a,x,z,el){
  case 'mobile':deskMobile();return;
  case 'deskAir':await deskExport('airdrop');return;
  case 'deskFile':await deskExport(x);return;
+ case 'food':if(view==='today')deskPosition=window.scrollY;return handleFood(a,x,z,el);
  case 'settings':if(view==='today')deskPosition=window.scrollY;settingsPage();return;
  case 'deskAll':deskClearFilter();focusMonth=(cur?.day||dayKey()).slice(0,7);results();return;
  case 'stars':onlyStars=!onlyStars;deskMonthOnly=false;resultsLimit=30;results();return;
@@ -2161,7 +3652,7 @@ runAction=async function(a,x,z,el){
  case 'jumpOK':deskMonthOnly=true;jumpOK();return;
  case 'select-date':deskJumpPicker();return;
  case 'deskGo':deskGoto($('pickDay').value);return;
- case 'new':if(view==='settings')deskReturn();newPageSheet();return;
+ case 'new':if(view==='settings'||view==='food')deskReturn();newPageSheet();return;
  case 'entry':if(deskDrawer)setRailVisibility(false);showEntry(x);return;
  case 'star':if(!cur||!exists(cur))return;break;
  case 'discard':{
@@ -2182,7 +3673,7 @@ function syncDeskWidth(){
  if(mode!==deskActive){
    const input=document.activeElement,ident=input?.id,start=input?.selectionStart,end=input?.selectionEnd,scroll=window.scrollY;
    deskActive=mode;
-   if(view==='settings')settingsPage();else if(view==='history')historyPage(true);else if(cur)drawDiary();
+   if(view==='food')renderFood();else if(view==='settings')settingsPage();else if(view==='history')historyPage(true);else if(cur)drawDiary();
    const next=ident?$(ident):null;if(next?.setSelectionRange&&typeof start==='number'){next.focus({preventScroll:true});next.setSelectionRange(start,end)}
    window.scrollTo(0,scroll)
  }else if(deskActive){
