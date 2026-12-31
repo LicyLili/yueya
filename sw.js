@@ -1,6 +1,6 @@
 'use strict';
 // Scope by installation directory so updating one site cannot evict sibling caches.
-const release = 'fce47697af6c1ed6';
+const release = 'ed27d3cc207e0f76';
 const base = new URL(self.registration.scope);
 const prefix = 'yueya-shell:' + base.pathname + ':';
 const cacheName = prefix + release;
