@@ -2,9 +2,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfaf6"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-jxsPsRkBSkDkCVXm5qeO9727H5MrdFHxRoAypCVZ5AM=' 'sha256-UAK/5bvVGP1Q5VMPFzOCirytIURQ54lWKU5SvRH1M34=' 'sha256-fayczVc8B/sGP3XPCgRd1TngC7hnWvhr44oGgXlFrL0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-jxsPsRkBSkDkCVXm5qeO9727H5MrdFHxRoAypCVZ5AM=' 'sha256-DifjWq/yf6BLFqmBq5kNJIXSEbCxE4zQXiLc8TjfVoY=' 'sha256-fayczVc8B/sGP3XPCgRd1TngC7hnWvhr44oGgXlFrL0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self'; manifest-src 'self'; font-src data:">
 <title>月牙</title>
-<meta name="yueya-release" content="42aa68e0616c69ac">
+<meta name="yueya-release" content="fce47697af6c1ed6">
 <meta name="apple-mobile-web-app-title" content="月牙">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1810,19 +1810,18 @@ const mealBook = [
     swap: "香蕉可换成130克去核苹果薄片，吃起来更脆。"
   },
   {
-    id: "b08", slot: "breakfast", name: "芝麻鸡蛋饭团配豆浆", mins: 8, kcal: 415, protein: 21,
-    tags: ["鸡蛋", "米饭", "豆浆", "海苔", "可带走"],
+    id: "b08", slot: "breakfast", name: "芝麻双蛋饭团", mins: 6, kcal: 415, protein: 19,
+    tags: ["鸡蛋", "米饭", "海苔", "免开火", "可带走"],
     items: [
-      ["米饭", 150, "克", "熟重"],
-      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"],
+      ["米饭", 170, "克", "熟重"],
+      ["熟鸡蛋", 2, "个", "水煮全熟，每个去壳约50克"],
       ["芝麻", 5, "克", "熟，原味"],
-      ["海苔", 3, "克", "原味即食"],
-      ["无糖豆浆", 250, "毫升", "熟制，即饮"]
+      ["海苔", 3, "克", "原味即食"]
     ],
     steps: [
       "准备煮好后1小时内快速冷却并冷藏的米饭。全熟鸡蛋切碎。",
       "把饭、蛋和芝麻拌匀，用干净保鲜膜分成两个饭团，保冷携带。",
-      "吃前再包海苔，配即饮无糖豆浆，米饭从煮好起24小时内吃完。"
+      "吃前再包海苔，米饭从煮好起24小时内吃完。"
     ],
     swap: "不方便冷藏米饭时，用70克全麦吐司夹蛋和芝麻，仍需保冷携带。"
   },
@@ -2065,7 +2064,7 @@ const mealBook = [
       "带一根小香蕉和一盒牛奶，吃前再剥皮。",
       "早上赶时间可以先喝牛奶，香蕉留到上午。"
     ],
-    swap: "牛奶可换成250毫升即饮无糖豆浆。"
+    swap: "牛奶可换成200克原味酸奶，香蕉切片拌进去。"
   },
   {
     id: "s02", slot: "snack", name: "蓝莓巴旦木酸奶", mins: 3, kcal: 210, protein: 8,
@@ -2109,15 +2108,15 @@ const mealBook = [
     swap: "橘子可换成等重去核苹果。"
   },
   {
-    id: "s05", slot: "snack", name: "红薯配无糖豆浆", mins: 3, kcal: 220, protein: 10,
-    tags: ["红薯", "豆浆", "免开火", "可带走"],
+    id: "s05", slot: "snack", name: "红薯配鸡蛋", mins: 3, kcal: 215, protein: 9,
+    tags: ["红薯", "鸡蛋", "免开火", "可带走"],
     items: [
       ["红薯", 150, "克", "烤熟，去皮净重"],
-      ["无糖豆浆", 200, "毫升", "熟制，即饮"]
+      ["熟鸡蛋", 1, "个", "水煮全熟，去壳约50克"]
     ],
     steps: [
       "烤熟后冷藏的红薯去皮切小块，装盒保冷携带。",
-      "配一盒熟制无糖豆浆，吃前再开封。"
+      "全熟鸡蛋一起保冷，吃前再剥壳。"
     ],
     swap: "红薯可换成140克熟甜玉米粒。"
   }
@@ -2147,6 +2146,10 @@ const kitchenModel = (() => {
     ['米醋',46,0.2,2,18,'米醋','无糖米醋'],
     ['咖喱粉',325,14.29,2,10,'咖喱','无盐咖喱粉，不用咖喱块']
   ])pantry.set(name,{name,e,p:Math.round(p*100),role:'S',min,max,tag,note,unit:'克',mass:1,extra:true});
+  // These rows are retained solely to verify saved recipes from older versions.
+  // Their units and preparation notes must match those snapshots exactly.
+  const historyOnly=new Set(['无糖豆浆','豆豉']);
+  Object.assign(pantry.get('无糖豆浆'),{unit:'毫升',note:'熟制，即饮',mass:1});
   const slotLimits = {
     breakfast: [330,560,9,42,400,480,12,34],
     dinner: [490,770,20,65,550,680,25,51],
@@ -2159,7 +2162,7 @@ const kitchenModel = (() => {
     for (const [name,,unit,note] of recipe.items) {
       const row=pantry.get(name);
       if (!row) continue;
-      Object.assign(row,{unit,note,mass:unit==='个'?50:1});
+      Object.assign(row,{unit,note:unit==='个'?note.replace('每个去壳约50克','去壳约50克'):note,mass:unit==='个'?50:1});
       names.push(name);
     }
     training[recipe.slot].push({name:recipe.name,names});
@@ -2183,9 +2186,9 @@ const kitchenModel = (() => {
         snack:'选2至5种可即食的食材，至少含一种奶蛋鱼豆、坚果或谷薯。'
       })[slot]);
     }
-    if(slot!=='snack') lines.push('剁椒、豆豉、生抽和盐最多选一种。鲜辣椒用普通鲜红线椒。'+(slot==='breakfast'?'鲜辣椒和豆豉需蒸熟冷藏。鲜辣椒最多9克。直接拌剁椒只用标明开盖即食的产品。':'咖喱用无盐咖喱粉。'));
+    if(slot!=='snack') lines.push('剁椒、生抽和盐最多选一种。鲜辣椒用普通鲜红线椒。'+(slot==='breakfast'?'鲜辣椒需蒸熟冷藏，最多9克。直接拌剁椒只用标明开盖即食的产品。':'咖喱用无盐咖喱粉。'));
     for (const [role,label] of Object.entries(groups)) {
-      const line=[...pantry.values()].filter(v=>v.role===role&&allowed(slot,v)).map(f=>
+      const line=[...pantry.values()].filter(v=>v.role===role&&!historyOnly.has(v.name)&&allowed(slot,v)).map(f=>
         f.name+f.min+'–'+(slot==='breakfast'&&f.name==='鲜辣椒'?9:f.max)+f.unit+'（'+f.note.replace('去壳约50克','每个去壳约50克')+'）');
       if(line.length) lines.push(label+'　'+line.join('、'));
     }
@@ -2226,7 +2229,7 @@ const kitchenModel = (() => {
       if(name==='板腱牛肉'||name==='牛肋条')tags.add('牛肉');
     }
     if(oils>15)fail('两种油合计最多15克');
-    if(names.filter(f=>['生抽','盐','剁椒','豆豉'].includes(f)).length>1)fail('剁椒、豆豉、生抽和盐最多选一种');
+    if(names.filter(f=>['生抽','盐','剁椒','豆豉'].includes(f)).length>1)fail('剁椒、生抽和盐等咸味调料最多选一种');
     if(names.includes('鲜辣椒')&&names.includes('米醋'))tags.add('酸辣');
     if(slot==='dinner'&&(starch<19000||veg<170||main<80))fail('晚餐需要足量主食、蔬菜和肉鱼蛋豆');
     if(slot==='breakfast'&&(starch<10000||milk<45))fail('早餐需要主食及奶蛋鱼豆');
@@ -2260,8 +2263,8 @@ const kitchenModel = (() => {
     };
   }
   const cache=new Map();
-  const aliases={板腱牛肉:'板腱',牛肉:'牛肉',冷冻西兰花:'西兰花',鸡腿肉:'鸡肉',熟鸡蛋:'鸡蛋',鸡腿:'鸡肉',原味酸奶:'酸奶',纯牛奶:'牛奶',无糖豆浆:'豆浆'};
-  const short=f=>({甜玉米粒:'玉米',全麦吐司:'吐司',全麦卷饼:'卷饼',冷冻西兰花:'西兰花',鸡腿肉:'鸡腿肉',板腱牛肉:'板腱',原味酸奶:'酸奶',无糖豆浆:'豆浆',纯牛奶:'牛奶',熟鸡蛋:'鸡蛋',核桃仁:'核桃',毛豆仁:'毛豆'}[f]||f);
+  const aliases={板腱牛肉:'板腱',牛肉:'牛肉',冷冻西兰花:'西兰花',鸡腿肉:'鸡肉',熟鸡蛋:'鸡蛋',鸡腿:'鸡肉',原味酸奶:'酸奶',纯牛奶:'牛奶'};
+  const short=f=>({甜玉米粒:'玉米',全麦吐司:'吐司',全麦卷饼:'卷饼',冷冻西兰花:'西兰花',鸡腿肉:'鸡腿肉',板腱牛肉:'板腱',原味酸奶:'酸奶',纯牛奶:'牛奶',熟鸡蛋:'鸡蛋',核桃仁:'核桃',毛豆仁:'毛豆'}[f]||f);
   const choose=(list,rng)=>list[Math.floor(rng()*list.length)];
   // The first part is adjustable in household increments. Other parts each expose their own discrete choices.
   function portion(slot,parts,rng) {
@@ -2290,7 +2293,7 @@ const kitchenModel = (() => {
     const seeds=new Set(training[slot].map(r=>exact(r.names)));
     const add=(family,name,mins,parts,steps,swap)=>{
       const names=parts.map(p=>p[0]);
-      if(seeds.has(exact(names))||training[slot].some(m=>m.name===name))return;
+      if(names.some(f=>historyOnly.has(f))||seeds.has(exact(names))||training[slot].some(m=>m.name===name))return;
       const baseline=portion(slot,parts,null);
       if(!baseline)return;
       const {tags}=kitchenMeasure(slot,baseline),prior=score(names);
@@ -2314,7 +2317,7 @@ const kitchenModel = (() => {
     cache.set(key,out);
     return out;
   }
-  const drinks=['纯牛奶','无糖豆浆','原味酸奶'],fruits=['苹果','蓝莓','香蕉','橘子'];
+  const drinks=['纯牛奶','原味酸奶'],fruits=['苹果','蓝莓','香蕉','橘子'];
   const fruit=f=>[f,...({苹果:[100,120,140],蓝莓:[70,80,100],香蕉:[70,85,100],橘子:[100,120,140]})[f]];
   const drink=f=>[f,...(f==='原味酸奶'?[160,180,200]:[180,200,250])];
   const fruitPrep=f=>({苹果:'苹果洗净去核切丁',香蕉:'香蕉剥皮切片',蓝莓:'蓝莓洗净沥干',橘子:'橘子剥皮分瓣'})[f];
@@ -2345,17 +2348,15 @@ const kitchenModel = (() => {
     }
     for(const p of ['熟鸡蛋','金枪鱼'])for(const v of ['黄瓜','生菜','番茄'])for(const b of ['全麦吐司','全麦卷饼']) {
       const protein=p==='熟鸡蛋'?[p,1]:[p,65,70,80],how=b==='全麦吐司'?'夹紧后对切':'卷紧后对切';
-      for(const d of ['纯牛奶','无糖豆浆']) {
-        add('sandwich',v+short(p)+short(b)+'配'+short(d),b==='全麦吐司'?7:9,[[b,55,90,5],protein,[v,...(v==='生菜'?[30,40]:[60,80])],['原味酸奶',25,30],drink(d)],
-          [vegPrep(v)+'。'+eggPrep(p)+'，用原味酸奶拌匀。',breadPrep(b)+'，铺上'+v+'和馅料，'+how+'，配'+d+'。'+cold],
-          '原味酸奶可换成25克压成泥的牛油果。');
-      }
+      add('sandwich',v+short(p)+short(b)+'配牛奶',b==='全麦吐司'?7:9,[[b,55,90,5],protein,[v,...(v==='生菜'?[30,40]:[60,80])],['原味酸奶',25,30],drink('纯牛奶')],
+        [vegPrep(v)+'。'+eggPrep(p)+'，用原味酸奶拌匀。',breadPrep(b)+'，铺上'+v+'和馅料，'+how+'，配纯牛奶。'+cold],
+        '原味酸奶可换成25克压成泥的牛油果。');
       for(const f of ['橘子','苹果']) {
         add('sandwich',v+'牛油果'+short(p)+short(b)+'配'+f,9,[[b,55,90,5],protein,['牛油果',40,50,55],[v,v==='生菜'?35:65],fruit(f)],
           [vegPrep(v)+'。'+eggPrep(p)+'，拌入压碎的牛油果。',breadPrep(b)+'，依次铺上'+v+'和馅料，'+how+'。',fruitPrep(f)+'，分开装。'+cold],fruitSwap(f));
       }
     }
-    for(const p of ['熟鸡蛋','金枪鱼'])for(const d of ['纯牛奶','无糖豆浆'])for(const v of ['黄瓜','牛油果']) {
+    for(const p of ['熟鸡蛋','金枪鱼'])for(const d of drinks)for(const v of ['黄瓜','牛油果']) {
       const sesame=p==='金枪鱼'&&v==='黄瓜';
       add('roll',v+short(p)+'饭团配'+short(d),10,[['米饭',120,185,5],p==='熟鸡蛋'?[p,1]:[p,55,60,70],[v,v==='黄瓜'?60:35],['海苔',3],...(sesame?[['芝麻',3,4,5]]:[]),drink(d)],
         ['用煮好后1小时内迅速冷却冷藏的米饭。'+eggPrep(p)+'，'+(v==='黄瓜'?'黄瓜洗净切细丁':'牛油果取肉切丁')+'。',
@@ -2484,35 +2485,42 @@ const kitchenModel = (() => {
       ['海苔芝麻',[['海苔',2],['芝麻',4],['香油',2],['生抽',3]],'海苔撕碎，和熟芝麻、香油、生抽拌匀。'],
       ['酸辣',[chopped,['米醋',4],['香油',2]],'只用包装标明开盖即食的剁椒，拌入米醋和香油。']
     ];
-    const drinkSwap=d=>'可把'+d+'换成'+(d==='纯牛奶'?'250毫升无糖豆浆。':'200毫升纯牛奶。');
-    for(const d of ['纯牛奶','无糖豆浆']) {
+    // A second egg can take the place of a drink or side in the grab-and-go options.
+    for(const d of ['','苹果','纯牛奶']) {
+      const side=d==='苹果'?[[d,130,150,170]]:d?[drink(d)]:[];
+      const serve=d==='苹果'?'苹果洗净，吃前去核切片。':d?'另配纯牛奶。':'';
+      const pairing=d?'配'+short(d):'';
+      const swap=d==='苹果'?fruitSwap(d):d?'牛奶可换成200克原味酸奶。':'黄瓜可换成等重的番茄，切好后吸去表面水分。';
+      const eggPortion=['熟鸡蛋',d?1:2];
       for(const [flavor,sauce,prep] of dips) {
         for(const b of ['全麦卷饼','全麦吐司'])for(const p of ['熟鸡蛋','金枪鱼']) {
           const wrap=b==='全麦卷饼',egg=p==='熟鸡蛋',v=wrap?'生菜':'黄瓜';
-          const label=flavor+short(p)+(wrap?'卷':'三明治')+'配'+short(d);
-          add(wrap?(egg?'wrap':'fishwrap'):'savoryToast',label,wrap?6:5,[[b,55,95,5],egg?[p,1]:[p,55,65,75],[v,wrap?35:65],drink(d),...sauce],
+          if(!d&&!egg)continue;
+          const label=flavor+short(p)+(wrap?'卷':'三明治')+pairing;
+          add(wrap?(egg?'wrap':'fishwrap'):'savoryToast',label,wrap?6:5,[[b,55,95,5],egg?eggPortion:[p,55,65,75],[v,wrap?35:65],...side,...sauce],
             [prep+eggPrep(p)+'，和调料拌匀。',vegPrep(v)+'。'+(wrap?'把生菜和馅料铺在可即食的熟全麦卷饼上，卷紧。':'把黄瓜和馅料夹入两片全麦吐司，压紧对切。'),
-            '另配'+d+'。'+cold],drinkSwap(d));
+            serve+cold],wrap&&!d?'生菜可换成60克洗净切条的黄瓜。':swap);
         }
         for(const b of ['红薯','甜玉米粒']) {
           const food=b==='红薯'?'冷藏熟红薯去皮切块':'煮熟冷藏的甜玉米粒沥干';
-          add('eggbox',flavor+'拌鸡蛋配'+short(b)+'和'+short(d),4,[[b,145,250,10],['熟鸡蛋',1],['黄瓜',65,80],drink(d),...sauce],
-            [prep+'全熟鸡蛋去壳切块，黄瓜洗净切片，一起拌入调料。',food+'，与拌蛋分格装盒，搭配'+d+'。'+cold],drinkSwap(d));
+          add('eggbox',flavor+'拌鸡蛋配'+short(b)+(d?'和'+short(d):''),4,[[b,145,255,10],eggPortion,['黄瓜',65,80],...side,...sauce],
+            [prep+'全熟鸡蛋去壳切块，黄瓜洗净切片，一起拌入调料。',food+'，与拌蛋分格装盒。'+serve+cold],swap);
         }
       }
       for(const b of ['米饭','糙米饭'])for(const p of ['熟鸡蛋','金枪鱼']) {
-        const label='鲜椒海苔'+short(p)+(b==='米饭'?'饭团':'糙米饭团')+'配'+short(d);
-        add('riceball',label,6,[[b,130,190,5],p==='熟鸡蛋'?[p,1]:[p,55,65],['海苔',3],['黄瓜',45,55],drink(d),['鲜辣椒',[2,5,9][heat-1]],['豆豉',3],['香油',2]],
-          ['前晚将鲜辣椒和豆豉切碎蒸熟，拌入香油后迅速冷藏。'+b+'煮好后1小时内迅速冷却并冷藏。',
+        if(!d&&p!=='熟鸡蛋')continue;
+        const label='鲜椒海苔'+short(p)+(b==='米饭'?'饭团':'糙米饭团')+pairing;
+        add('riceball',label,6,[[b,130,190,5],p==='熟鸡蛋'?eggPortion:[p,55,65],['海苔',3],['黄瓜',45,55],...side,['鲜辣椒',[2,5,9][heat-1]],['生抽',3],['香油',2]],
+          ['前晚将鲜辣椒切碎蒸熟，拌入生抽和香油后迅速冷藏。'+b+'煮好后1小时内迅速冷却并冷藏。',
           '早上'+eggPrep(p)+'。黄瓜洗净切丁，和椒料一起拌入馅，用干净保鲜膜裹进两份冷饭，捏紧。',
-          '海苔吃前再包，配'+d+'。'+cold+'米饭从煮好算起24小时内吃完。'],drinkSwap(d));
+          '海苔吃前再包。'+serve+cold+'米饭从煮好算起24小时内吃完。'],swap);
       }
     }
   }
   function quickDinners(add,spicy,heat) {
     const fresh=['鲜辣椒',[6,15,26][heat-1]];
     const aromatics=spicy?[
-      ['豉香',[fresh,['豆豉',4,5],['大蒜',5,6]],'鲜辣椒切圈，蒜和豆豉切碎。','把蒜末、豆豉和鲜辣椒炒出香味。',''],
+      ['姜辣',[fresh,['生姜',5,6],['大蒜',5],['生抽',6,8]],'鲜辣椒切圈，生姜切丝，蒜切末。','把姜丝、蒜末和鲜辣椒炒出香味。','沿锅边淋入生抽，翻匀。'],
       ['酸辣',[fresh,['大蒜',5],['米醋',8,10,12],['生抽',5,6]],'鲜辣椒切圈，蒜切末。','放蒜末、鲜辣椒炒香。','加生抽，出锅前沿锅边淋入米醋。'],
       ['剁椒',[fresh,['剁椒',5,6,7],['生姜',4],['大蒜',5]],'姜蒜和鲜辣椒切碎。','把姜蒜、鲜辣椒和剁椒炒香。','']
     ]:[
@@ -2587,12 +2595,12 @@ const kitchenModel = (() => {
     }
     if(onlyCurry)return;
     for(const b of rices)for(const v of ['白萝卜','番茄']) {
-      const mix=spicy?[...extra,['豆豉',5],['大蒜',5]]:[['生抽',8],['大蒜',5]];
-      add('slowRib',(spicy?'豉香':'蒜香')+v+'炖牛肋条配'+b,110,
+      const mix=[...extra,['生抽',8],['大蒜',5]];
+      add('slowRib',(spicy?'鲜辣':'蒜香')+v+'炖牛肋条配'+b,110,
         [staple(b),['牛肋条',105,115,125],[v,145,165,180],['胡萝卜',60,75,90],['生姜',4],...mix],
         [v+'和胡萝卜切块，生姜切片。'+seasoning+'牛肋条修掉外脂，切约2厘米块。',
         '牛肋条和姜片加600毫升冷水煮开，撇沫。盖锅小火炖约65分钟，水少时补开水。',
-        '放入'+scent+'、'+(spicy?'豆豉':'生抽')+'、'+v+'和胡萝卜，再炖约25分钟至牛肉熟透、筷子能轻松戳入，配热'+b+'。'],replaceBase(b));
+        '放入'+scent+'、生抽、'+v+'和胡萝卜，再炖约25分钟至牛肉熟透、筷子能轻松戳入，配热'+b+'。'],replaceBase(b));
     }
     for(const b of rices)for(const p of ['鸡腿肉','三文鱼']) {
       const chicken=p==='鸡腿肉',mix=spicy?[...extra,['剁椒',6]]:[['生抽',7]];
@@ -2762,8 +2770,17 @@ function fitBaseMove(d,p){
  if(i!==(p.weekend==='sat'?5:6))return 'rest';
  return Math.ceil(asDate(d).getDate()/7)<=p.boxing?'boxing':p.schedule==='jazz'?'cycle':'walk'
 }
+function menuSavedChoice(d,slot){
+ const value=db.well?.plans[d]?.[slot];
+ return value&&menuAllowed(value)?value:null
+}
 function fitPlan(d,p=fitPrefs()){
- return {...fitBaseMeals(d,p),move:fitBaseMove(d,p),...(db.well?.plans[d]||{})}
+ const plan={...fitBaseMeals(d,p),move:db.well?.plans[d]?.move??fitBaseMove(d,p)};
+ for(const slot of menuSlots){
+  const saved=menuSavedChoice(d,slot);
+  if(saved)plan[slot]=saved
+ }
+ return plan
 }
 function fitRecipe(slot,d){
  if(slot==='lunch')return {name:'食堂午餐',slot:'lunch',kcal:fitPrefs().lunch,protein:null};
@@ -3373,9 +3390,9 @@ function menuSettingsRead(){
  return {heat:Number($('ff-heat').value),slowDish:$('ff-slow').value==='week'}
 }
 function menuTaste(){
- const p=fitPrefs(),hasCustom=!!(db.well?.plans[fitDay]?.breakfast||db.well?.plans[fitDay]?.dinner);
+ const p=fitPrefs(),hasCustom=!!(menuSavedChoice(fitDay,'breakfast')||menuSavedChoice(fitDay,'dinner'));
  fitEditor('口味与用时',menuSettingsFields(p)+
- fitText('湘味用鲜椒、蒜、米醋、豆豉或剁椒调味。辣度按普通鲜红线椒估计，小米辣要酌减。加餐不放辣。')+
+ fitText('湘味用鲜椒、蒜、米醋或剁椒调味。辣度按普通鲜红线椒估计，小米辣要酌减。加餐不放辣。')+
  fitText('快手菜用备好的米饭和解冻食材。周末慢菜安排在非训练日，可以是咖喱或炖菜。')+
  (hasCustom?chec('menuAlso','重新安排 '+fitShort(fitDay)+' 的早餐和晚餐',false,'勾选后改用新口味，保留饮食实录。其他自选菜不变。'):'')+
  fitText('常用食材可以在「我的安排」里选择。')+
@@ -3420,7 +3437,7 @@ function menuQuickChoices(m){
  return '<div class="cookPantry" aria-label="按手边食材换晚餐"><span>换食材</span>'+['板腱','虾仁','西兰花','牛肋条'].map((v,i)=>button('fitUse:'+i,html(v)+(i===3?'<small>慢</small>':''),'cookChoice','用'+v+'另做一道'+(i===3?'慢炖':'快手')+'晚餐')).join('')+'</div>'
 }
 function menuTitle(text){
- const parts=text.split(/(鸡蛋卷|金枪鱼卷|小炒牛肉|板腱牛肉|牛肋条|西兰花|三文鱼|金枪鱼|乌冬面|荞麦面|全麦卷|三明治|无糖豆浆|糙米饭|鸡腿肉|小白菜|大白菜|咖喱|虾仁|鸡蛋|盖饭|豆腐|青椒|海苔|豆浆|牛奶|香菇|玉米|板腱|饭团|蒜蓉|剁椒|鸡丁|煎蛋|藜麦饭|娃娃菜|芝麻|酸奶|燕麦|花生酱|红薯)/g);
+ const parts=text.split(/(鸡蛋卷|金枪鱼卷|小炒牛肉|板腱牛肉|牛肋条|西兰花|三文鱼|金枪鱼|乌冬面|荞麦面|全麦卷|三明治|糙米饭|鸡腿肉|小白菜|大白菜|咖喱|虾仁|鸡蛋|盖饭|豆腐|青椒|海苔|牛奶|香菇|玉米|板腱|饭团|蒜蓉|剁椒|鸡丁|煎蛋|藜麦饭|娃娃菜|芝麻|酸奶|燕麦|花生酱|红薯)/g);
  return parts.map((t,i)=>i%2?'<span>'+html(t)+'</span>':html(t)).join('')
 }
 
@@ -3478,6 +3495,15 @@ function menuSuitable(m){
   const words=[m.name,...m.steps,m.swap].join('，').replace(/\s/g,'');
   return !/(?:生吃|生食|生腌|半生|半熟|溏心|刺身|生拌|不必煮熟|无需煮熟|[一二三四五六七八九\d]分熟|常温过夜|室温过夜|断食|催吐|泻药|节食|速瘦|快速减|排毒|燃脂|跳过一餐|不吃主食|减肥药)/.test(words)
 }
+// Evaluate suggestions separately from storage validation. Older backups and
+// meals actually eaten must remain readable, including their original names.
+function menuAllowed(meal){
+ const m=typeof meal==='string'?fitRecipes[meal]:meal;
+ if(!m)return false;
+ const words=[m.name,m.swap,...m.steps,...m.items.flat(),...(m.tags||[])]
+  .filter(v=>typeof v==='string').join('|').normalize('NFKC').replace(/[\s\p{P}\p{Cf}]/gu,'');
+ return !/(?:豉|豆鼓|豆[浆漿奶乳]|[发發]酵黑豆|douchi|fermentedblackbeans?|blackbeansauce|soya?(?:milk|drink|beverage))/i.test(words)
+}
 function menuSnapshotOK(m,slot){
  if(!menuValidWords(m,slot)||m.slot!==slot||!menuSuitable(m)||!['local','ai'].includes(m.source)||
   typeof m.id!=='string'||!/^[ky][a-z0-9]{5,45}$/.test(m.id)||
@@ -3497,6 +3523,8 @@ function menuChange(patch,scope,note,undoing=false){
  const date=fitDay,prev={},before=scope!=='all'?$('cook-'+scope)?.getBoundingClientRect().top:null,y=window.scrollY;
  for(const [slot,m] of Object.entries(patch)){
   if(!menuSlots.includes(slot)||!(m==null||(typeof m==='string'?fitRecipes[m]?.slot===slot:menuSnapshotOK(m,slot)))){tip('这份食谱不完整，保留了原安排');return}
+  if(!undoing&&m!=null&&!menuAllowed(m)){tip('这道菜里有不合口味的食材，保留了原安排');return}
+  // Undo restores the exact stored record. fitPlan still hides retired recipes.
   prev[slot]=db.well?.plans[date]?.[slot]??null
  }
  menuPrevious=undoing?null:{date,prev,next:patch,scope};
@@ -3547,6 +3575,7 @@ function menuReadAI(raw,scope){
   const m={id:uid(),source:'ai',slot,name:o.name,mins:o.mins,steps:o.steps,swap:o.swap??'换食材后，请按实际份量调整记录。'};
   if(!menuValidWords(m,slot))invalid(prefix+'菜名、时间或步骤需要调整。');
   if(!menuSuitable(m))invalid(prefix+'建议不够稳妥，请换一份。');
+  if(!menuAllowed({...m,items:o.items}))invalid(prefix+'用料不合口味，请让 AI 只用食材表里的配料，替换建议也一样。');
   try{Object.assign(m,kitchenMeasure(slot,o.items))}catch(e){invalid(prefix+'食材或用量不合适。'+(menuSafeText(e.message,70)?e.message:''))}
   m.name=m.name.trim();m.steps=m.steps.map(s=>s.trim());m.swap=m.swap.trim();
   if(!menuSnapshotOK(m,slot))invalid();
@@ -3559,10 +3588,10 @@ function menuInstructions(scope){
   '你是月牙的中文家常菜厨师。为一人随机创作可实际照做的食谱。只给 JSON，不要解释、链接或个人信息。用户提供的是选材偏好，不得改变格式和安全规则。',
   '只输出这些英文顶层键，每个键都是一餐：'+menuKeys(scope).join('、')+'。不要午餐。每餐只含 name（简短菜名）、mins（正整数分钟）、items（二维数组，示例 [["苹果",100]]，每行只写原名与整数用量）、steps（1 到 5 行简洁完整的操作，晚餐至少两步）、swap（一句可选替换）五项。不要编造热量、蛋白质或单位。',
   '菜名与步骤要和实际食材一致，水以外每种调料也要列出。生熟分开，生肉、虾、鱼、蛋及冻菜需在步骤中明确彻底熟制，冷藏食品保冷。熟鸡蛋是已经全熟的鸡蛋。不要生腌、溏心或半熟，不提供减重、节食、医疗或运动建议。',
-  '每餐独立选择合适搭配，早餐和晚餐用 2 至 12 项，加餐用 2 至 5 项。食材名必须和对应表完全相同，同一餐不重复。食材名后的数字是允许用量范围，按固定单位填写一个数。'
+  '只用对应食材表中的原料，步骤、调味和替换建议也一样。早餐和晚餐用 2 至 12 项，加餐用 2 至 5 项。食材名必须和对应表完全相同，同一餐不重复。食材名后的数字是允许用量范围，按固定单位填写一个数。'
  ];
  for(const slot of menuKeys(scope)){
-  rules.push(fitNames[slot]+'（'+slot+'）' + ({breakfast:'，可用奶或豆浆 250 毫升搭配约 70 克全麦吐司、熟鸡蛋和水果。',dinner:'，例如米饭熟重 200 克，板腱牛肉 140 克或虾仁 180 克，蔬菜 250 克，加油及调味料。若用牛肋条，预留慢炖时间。',snack:'，可用酸奶配水果和少量坚果。'}[slot]),kitchenChoices(slot))
+  rules.push(fitNames[slot]+'（'+slot+'）' + ({breakfast:'，在家用常备食材就能做，例如用熟鸡蛋、全麦吐司和水果搭配。无需出门买饮品。',dinner:'，例如米饭熟重 200 克，板腱牛肉 140 克或虾仁 180 克，蔬菜 250 克，加油及调味料。若用牛肋条，预留慢炖时间。',snack:'，可用酸奶配水果和少量坚果。'}[slot]),kitchenChoices(slot))
  }
  return rules.join('\n')
 }
@@ -3570,16 +3599,16 @@ function menuRequest(scope){
  const p=fitPrefs(),keys=menuKeys(scope),r=menuSeeded(uid());
  const pick=arr=>arr[Math.floor(r()*arr.length)];
  const lines=['随机生成一份新的'+menuLabel(scope)+'。'];
- if(keys.includes('breakfast'))lines.push(p.quick?'早餐方便带走，用已备好的食材，尽量 6 分钟内。':'早餐可以在家慢慢做。');
+ if(keys.includes('breakfast'))lines.push(p.quick?'早餐用家里备好的食材，尽量 6 分钟内做好，方便带走，不用出门买饮料。':'早餐用家里常备的食材，可以慢慢做，不用出门买饮料。');
  if(keys.includes('dinner')){
   lines.push(p.favorites.length?'常备食材优先考虑'+p.favorites.map(f=>({'板腱':'板腱牛肉','鸡肉':'鸡腿肉','西兰花':'冷冻西兰花'}[f]||f)).join('、')+'，挑相配的几种即可。':'晚餐用超市容易买到的食材。');
   const slow=menuPace(fitDayIndex(fitDay),p)==='slow';
-  const style=p.heat?pick(['蒜香小炒','鲜椒汁','酸辣','剁椒蒸菜','豆豉爆香','青红椒快炒']):pick(['蒜香家常菜','鲜蔬汤面','番茄口味','姜香烩菜','黑胡椒盖饭','菌菇配时蔬']);
+  const style=p.heat?pick(['蒜香小炒','鲜椒汁','酸辣','剁椒蒸菜','姜蒜爆香','青红椒快炒']):pick(['蒜香家常菜','鲜蔬汤面','番茄口味','姜香烩菜','黑胡椒盖饭','菌菇配时蔬']);
   lines.push(slow?'有时间，想尝试'+pick(['咖喱牛肉','咖喱虾仁','咖喱鸡','炖牛肋条'])+'，请把炖煮时间算进去。':'快手晚餐，优先 10 到 15 分钟，最多 20 分钟。用备好的饭和已解冻的食材，避开牛肋条。试试'+style+'。');
-  lines.push(p.heat?menuHeatNames[p.heat]+'，要有滋味。用普通鲜辣椒约 '+[0,6,15,26][p.heat]+' 克和蒜、米醋等提味。剁椒、豆豉、生抽、盐只用其中一种。':'家常不辣，不用鲜辣椒和剁椒。')
+  lines.push(p.heat?menuHeatNames[p.heat]+'，要有滋味。用普通鲜辣椒约 '+[0,6,15,26][p.heat]+' 克和蒜、米醋等提味。剁椒、生抽、盐只用其中一种。':'家常不辣，不用鲜辣椒和剁椒。')
  }
  if(keys.includes('breakfast'))lines.push(p.heat?'优先咸香早餐，试试'+pick(['鸡蛋全麦卷','海苔饭团','金枪鱼吐司','鸡蛋玉米盒'])+'，不用做得太淡。':'早餐灵感可以从'+pick(['全麦吐司','甜玉米粒','酸奶燕麦','全麦卷饼','熟红薯','牛奶和水果'])+'开始。');
- if(keys.includes('snack'))lines.push('加餐以'+pick(['坚果','苹果','毛豆仁','无糖豆浆','原味酸奶','纯牛奶','熟鸡蛋'])+'为主。');
+ if(keys.includes('snack'))lines.push('加餐以'+pick(['坚果','苹果','毛豆仁','红薯','原味酸奶','纯牛奶','熟鸡蛋'])+'为主。');
  return lines.join('\n')
 }
 
@@ -3961,13 +3990,13 @@ function fitRecipeSheet(slot,id='',source=''){
   (!lunch?button('fitChoose:'+slot,'再挑一道','soft wide'):''))+'</div>',back,'fitCook')
 }
 function fitChoose(slot,tag='全部'){
- const list=mealBook.filter(r=>r.slot===slot);
+ const list=mealBook.filter(r=>r.slot===slot&&menuAllowed(r));
  const index=fitRecipe(slot,fitDay).id;
- const topics=slot==='dinner'?['板腱','虾仁','牛肋条','西兰花','豆腐','鸡蛋','鸡肉','三文鱼']:slot==='breakfast'?['免开火','鸡蛋','牛奶','酸奶','燕麦']:['牛奶','酸奶','鸡蛋','豆浆'];
+ const topics=slot==='dinner'?['板腱','虾仁','牛肋条','西兰花','豆腐','鸡蛋','鸡肉','三文鱼']:slot==='breakfast'?['免开火','鸡蛋','牛奶','酸奶','燕麦']:['牛奶','酸奶','鸡蛋','红薯'];
  const filter='<div class="fitChips fitFilters">'+['全部',...topics].map(t=>'<button type="button" aria-pressed="'+(tag===t)+'" data-do="fitFilter:'+slot+':'+t+'">'+t+'</button>').join('')+'</div>';
  fitPanel('选一道'+fitNames[slot],fitText('先看做法，再决定要不要换。已经记下的那顿会保留。')+filter+
   list.filter(r=>tag==='全部'||r.tags.includes(tag)).map(r=>item('fitView:'+slot+':'+r.id,'',(r.id===index?'已选 · ':'')+r.name,fitMealMeta(r))).join('')+
-  (db.well?.plans[fitDay]?.[slot]?button('fitDefault:'+slot,'用回推荐菜单','plain wide'):''))
+  (menuSavedChoice(fitDay,slot)?button('fitDefault:'+slot,'用回推荐菜单','plain wide'):''))
 }
 function fitWeekSheet(training=false){
  const days=fitWeek(fitDay);
@@ -4063,7 +4092,7 @@ function fitCoachScreen(){
  fitHeading(maintain?'保持能长期重复的节奏':'先观察两到四周')+
  fitText(maintain?'保留熟悉的三餐和每周两次力量练习。适当安排喜欢吃的东西，偶尔聚餐不补练、不漏餐。看几周的趋势和身体感受，再决定要不要微调。':'每周挑同一段八拍，比较左右换重心、定住时能否自然呼吸。力量动作先做顺，再加一两次或换稍紧的带。一次只加一项。')+
  fitHeading('让身体有力气')+
- fitText('主食、蔬菜、蛋白质食物都留着。训练日饿了可以加一份奶和水果、豆浆和红薯，主餐份量也可增加。持续疲乏、头晕、月经变化或恢复变差时，请停止限制进食并咨询专业人员。')+
+ fitText('主食、蔬菜、蛋白质食物都留着。训练日饿了可以加一份奶和水果，或搭配鸡蛋和红薯，主餐份量也可增加。持续疲乏、头晕、月经变化或恢复变差时，请停止限制进食并咨询专业人员。')+
  fitHeading('体态和外形')+
  fitText('不靠局部运动指定哪里减脂。肩背、髋和核心训练用于动作控制，侧睡或腿的外观不足以判断肌肉失衡。若疼痛或活动受限，可请康复专业人员面评。')+
  fitHeading('活动量循序渐进')+fitText('一般成人可逐步向每周 150–300 分钟中等强度有氧、至少 2 天力量训练靠近。开始时按体感缩短，轻拉伸不等于中等强度有氧。日常走路也可以算，久坐间隙起来走一走。')+button('fitPrefs','调整我的安排','soft wide'))
@@ -4259,7 +4288,7 @@ function settingsPage(){
  item('preferences','heart','我的偏好',db.prefs.likes.length?db.prefs.likes.join('、'):'选择感兴趣的事，或粘贴个人画像')+
  item('aiSettings','star','连接个人 AI',aiStatus())+
  item('dataPage','shield','本机数据与备份',live().length+' 篇日记　·　'+systemName)+'</div>'+
- '<div class="signature">'+logo+'<span>月牙　1.3</span></div></div>','settings')
+ '<div class="signature">'+logo+'<span>月牙　1.3.1</span></div></div>','settings')
 }
 function prefChoices(key){
  return '<div id="'+key+'" class="chips">'+YueRecs.topics.map(t=>button('pref:'+key+':'+t,t,'chip'+(chosenPrefs[key].includes(t)?' active':''))).join('')+'</div>'
